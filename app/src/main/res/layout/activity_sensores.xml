@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 11.- DATOS DE SENSORES -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizSensores"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".ui.sensores.SensoresActivity">
+
+    <LinearLayout style="@style/AppIoT.Contenedor">
+
+        <ImageView style="@style/AppIoT.Logo" />
+
+        <TextView
+            style="@style/AppIoT.Titulo"
+            android:text="@string/sensores_titulo" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progresoSensores"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:visibility="invisible"
+            tools:visibility="visible" />
+
+        <!-- Humedad -->
+        <LinearLayout
+            android:id="@+id/filaHumedad"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:contentDescription="@string/cd_humedad"
+                android:src="@drawable/ic_humedad" />
+
+            <LinearLayout
+                android:layout_width="130dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sensores_humedad"
+                    android:textColor="@color/humedad"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvHumedad"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="@string/sensores_sin_dato"
+                    android:textColor="@color/marca_azul_oscuro"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    tools:text="45%" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Temperatura: la imagen cambia según el valor (alta / baja) -->
+        <LinearLayout
+            android:id="@+id/filaTemperatura"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imgTemperatura"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:contentDescription="@string/cd_temp_baja"
+                android:src="@drawable/ic_temp_baja" />
+
+            <LinearLayout
+                android:layout_width="130dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvEtiquetaTemperatura"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/sensores_temperatura"
+                    android:textColor="@color/temperatura"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTemperatura"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:accessibilityLiveRegion="polite"
+                    android:text="@string/sensores_sin_dato"
+                    android:textColor="@color/temperatura"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    tools:text="18°" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvActualizado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/texto_hint"
+            android:textSize="12sp"
+            tools:text="Actualizado: 20:25:30" />
+
+        <!-- Ampolleta y linterna: la imagen alterna al presionarla -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/controlAmpolleta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <ImageView
+                    android:id="@+id/imgAmpolleta"
+                    android:layout_width="110dp"
+                    android:layout_height="110dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_ampolleta_off" />
+
+                <TextView
+                    android:id="@+id/tvEstadoAmpolleta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/estado_apagada"
+                    android:textColor="@color/texto_secundario"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/controlLinterna"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <ImageView
+                    android:id="@+id/imgLinterna"
+                    android:layout_width="110dp"
+                    android:layout_height="110dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_linterna_off" />
+
+                <TextView
+                    android:id="@+id/tvEstadoLinterna"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/estado_apagada"
+                    android:textColor="@color/texto_secundario"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

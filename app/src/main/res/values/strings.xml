@@ -1,0 +1,142 @@
+<resources>
+    <string name="app_name">AppIoT</string>
+
+    <!-- Comunes -->
+    <string name="cd_logo">Logo de AppIoT</string>
+    <string name="btn_aceptar">Aceptar</string>
+    <string name="btn_cancelar">Cancelar</string>
+    <string name="titulo_error">Error</string>
+    <string name="titulo_exito">¡Listo!</string>
+    <string name="titulo_campos_obligatorios">Campos obligatorios</string>
+    <string name="titulo_formato_invalido">Formato inválido</string>
+    <string name="titulo_contrasena_debil">Contraseña débil</string>
+    <string name="titulo_no_coinciden">Las contraseñas no coinciden</string>
+    <string name="msg_completar_campos">Debes completar: %1$s.</string>
+    <string name="msg_email_invalido">Ingresa un correo válido, por ejemplo usuario@correo.com.</string>
+    <string name="msg_contrasena_requisitos">La contraseña debe tener:\n%1$s</string>
+    <string name="msg_no_coinciden">Ambas contraseñas deben ser idénticas.</string>
+    <string name="msg_solo_letras">%1$s solo puede contener letras y espacios.</string>
+    <string name="msg_email_duplicado">Ya existe un usuario registrado con ese correo.</string>
+    <string name="req_longitud">• Al menos 8 caracteres</string>
+    <string name="req_mayuscula">• Al menos 1 letra mayúscula</string>
+    <string name="req_minuscula">• Al menos 1 letra minúscula</string>
+    <string name="req_numero">• Al menos 1 número</string>
+    <string name="req_especial">• Al menos 1 carácter especial (ej: !@#$%)</string>
+
+    <string name="campo_usuario">Usuario/Email</string>
+    <string name="campo_email">E-mail</string>
+    <string name="campo_clave">Clave</string>
+    <string name="campo_repetir_clave">Repetir clave</string>
+    <string name="campo_nombres">Nombres</string>
+    <string name="campo_apellidos">Apellidos</string>
+
+    <!-- 1. Splash -->
+    <string name="splash_eslogan">Monitoreo inteligente IoT</string>
+    <string name="cd_splash_animacion">Animación de bienvenida de AppIoT</string>
+
+    <!-- 2. Login -->
+    <string name="login_bienvenida">Bienvenido a AppIoT</string>
+    <string name="hint_usuario">INGRESE USUARIO (EMAIL)</string>
+    <string name="hint_clave">INGRESE CLAVE</string>
+    <string name="btn_ingresar">INGRESAR</string>
+    <string name="link_registrarme">Registrarme</string>
+    <string name="link_olvide_contrasena">¿Olvidé mi contraseña?</string>
+    <string name="login_validando">Validando credenciales…</string>
+    <string name="login_error_credenciales">Usuario o contraseña incorrectos.</string>
+    <string name="login_exito">Hola, %1$s. Inicio de sesión correcto.</string>
+    <string name="titulo_acceso_denegado">Acceso denegado</string>
+
+    <!-- 3 y 4. Recuperar / Crear contraseña -->
+    <string name="recuperar_titulo">RECUPERAR CONTRASEÑA</string>
+    <string name="hint_email">INGRESE EMAIL</string>
+    <string name="btn_recuperar">RECUPERAR</string>
+    <string name="btn_reenviar">REENVIAR CÓDIGO</string>
+    <string name="recuperar_ingrese_codigo">INGRESE CÓDIGO</string>
+    <string name="recuperar_codigo_expirado">Código expirado</string>
+    <string name="recuperar_codigo_enviado_titulo">Código enviado</string>
+    <string name="recuperar_codigo_enviado">Enviamos (de forma simulada) un código de 5 dígitos a %1$s. Ingrésalo antes de 60 segundos.</string>
+    <string name="recuperar_email_no_registrado">No existe una cuenta asociada a ese correo.</string>
+    <string name="recuperar_codigo_incorrecto_titulo">Código incorrecto</string>
+    <string name="recuperar_codigo_incorrecto">El código ingresado no es válido. Inténtalo nuevamente.</string>
+    <string name="recuperar_codigo_correcto">Código verificado. Ahora crea tu nueva contraseña.</string>
+    <string name="recuperar_expirado_msg">El tiempo terminó. Presiona «Reenviar código» para generar uno nuevo.</string>
+    <string name="cd_digito_codigo">Dígito %1$d del código</string>
+    <string name="crear_titulo">CREAR CONTRASEÑAS</string>
+    <string name="hint_repetir_clave">REPETIR CLAVE</string>
+    <string name="btn_crear">CREAR</string>
+    <string name="crear_exito">Tu contraseña fue actualizada. Inicia sesión con tu nueva clave.</string>
+
+    <!-- 5 y 8. Registro -->
+    <string name="registro_titulo">REGISTRO DE USUARIO</string>
+    <string name="hint_nombres">INGRESE NOMBRES</string>
+    <string name="hint_apellidos">INGRESE APELLIDOS</string>
+    <string name="hint_email_registro">INGRESE E-MAIL</string>
+    <string name="btn_registrar">REGISTRAR</string>
+    <string name="registro_exito">Usuario registrado correctamente. Ahora inicia sesión.</string>
+
+    <!-- 6. Menú principal -->
+    <string name="menu_fecha_hora">Fecha/Hora: %1$s</string>
+    <string name="menu_crud_usuario">CRUD USUARIO</string>
+    <string name="menu_datos_sensor">DATOS SENSOR</string>
+    <string name="menu_desarrollador">DESARROLLADOR</string>
+
+    <!-- 7. Gestión de usuarios -->
+    <string name="gestion_titulo">GESTIÓN DE USUARIOS</string>
+    <string name="btn_ingresar_usuarios">INGRESAR USUARIOS</string>
+    <string name="btn_listar_usuarios">LISTAR USUARIOS</string>
+
+    <!-- 9 y 10. Listar / Modificar / Eliminar -->
+    <string name="listar_titulo">LISTADO DE USUARIOS</string>
+    <string name="hint_buscar">Buscar por nombre o apellidos</string>
+    <string name="listar_vacio">No hay usuarios registrados.</string>
+    <string name="listar_sin_resultados">No hay coincidencias para la búsqueda.</string>
+    <string name="item_usuario">%1$d %2$s</string>
+    <string name="modificar_titulo">MODIFICAR DATOS USUARIO</string>
+    <string name="btn_modificar">MODIFICAR</string>
+    <string name="btn_eliminar">ELIMINAR</string>
+    <string name="modificar_exito">Los datos del usuario fueron actualizados.</string>
+    <string name="eliminar_confirmar_titulo">¿Eliminar usuario?</string>
+    <string name="eliminar_confirmar_msg">Se eliminará a %1$s. Esta acción no se puede deshacer.</string>
+    <string name="eliminar_si">Sí, eliminar</string>
+    <string name="eliminar_exito">El usuario fue eliminado.</string>
+    <string name="usuario_no_encontrado">El usuario ya no existe.</string>
+
+    <!-- 11. Sensores -->
+    <string name="sensores_titulo">DATOS SENSORES</string>
+    <string name="sensores_humedad">HUMEDAD</string>
+    <string name="sensores_temperatura">TEMPERATURA</string>
+    <string name="sensores_valor_humedad">%1$s%%</string>
+    <string name="sensores_valor_temperatura">%1$s°</string>
+    <string name="sensores_sin_dato">--</string>
+    <string name="sensores_error_titulo">Sin conexión con la API</string>
+    <string name="sensores_error_msg">No fue posible obtener los datos de los sensores.</string>
+    <string name="sensores_sin_url">La URL de la API de sensores no está configurada (sensores.api.url en local.properties).</string>
+    <string name="sensores_actualizado">Actualizado: %1$s</string>
+    <string name="cd_humedad">Icono de humedad</string>
+    <string name="cd_temp_alta">Temperatura alta</string>
+    <string name="cd_temp_baja">Temperatura baja</string>
+    <string name="cd_ampolleta_on">Ampolleta encendida. Toca para apagar</string>
+    <string name="cd_ampolleta_off">Ampolleta apagada. Toca para encender</string>
+    <string name="cd_linterna_on">Linterna encendida. Toca para apagar</string>
+    <string name="cd_linterna_off">Linterna apagada. Toca para encender</string>
+    <string name="estado_encendida">ENCENDIDA</string>
+    <string name="estado_apagada">APAGADA</string>
+
+    <!-- 12. Desarrollador -->
+    <string name="desarrollador_titulo">Nuestro equipo de desarrollo</string>
+    <string name="desarrollador_subtitulo">Las personas detrás de AppIoT</string>
+    <string name="cd_avatar">Avatar de %1$s</string>
+    <string name="dev_rol">Rol: %1$s</string>
+    <string name="dev_github">GitHub</string>
+    <string name="dev_correo">Correo</string>
+    <string name="cd_github_de">Abrir el GitHub de %1$s</string>
+    <string name="cd_correo_de">Enviar un correo a %1$s</string>
+    <string name="dev_sin_correo">No hay una aplicación de correo instalada.</string>
+    <string name="btn_volver_menu">VOLVER AL MENÚ</string>
+    <string name="dev_sin_navegador">No hay una aplicación para abrir el enlace.</string>
+
+    <plurals name="recuperar_segundos">
+        <item quantity="one">%1$d segundo</item>
+        <item quantity="other">%1$d segundos</item>
+    </plurals>
+</resources>

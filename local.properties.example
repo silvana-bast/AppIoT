@@ -1,0 +1,5 @@
+# Copia este archivo como "local.properties" en la raíz del proyecto.
+# (Android Studio agrega solo la línea sdk.dir al abrir el proyecto.)
+#
+# URL de la API de sensores que consume la pantalla Sensores (temperatura y humedad).
+sensores.api.url=https://pnk.cl/muestra_datos.php

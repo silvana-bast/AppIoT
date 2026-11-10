@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!--
+        Paleta tecnológica AppIoT (combina con el robot de la marca):
+        azul marino #172B4D · turquesa #16C5D5 · celeste #8EDCE8 · azul hielo #EAF4FA · blanco #FFFFFF.
+        Turquesa oscuro #0E7C88 es un tono más profundo del turquesa, usado solo donde hay texto
+        sobre color o texto de color sobre blanco (el turquesa claro no alcanza contraste suficiente).
+        Los nombres de los recursos se mantienen para no tocar el código Kotlin.
+    -->
+    <color name="marca_azul_oscuro">#172B4D</color>   <!-- azul marino -->
+    <color name="marca_azul">#0E7C88</color>          <!-- turquesa oscuro (botón primario, enlaces, foco) -->
+    <color name="marca_cian">#16C5D5</color>          <!-- turquesa -->
+    <color name="marca_celeste">#8EDCE8</color>       <!-- celeste -->
+    <color name="marca_hielo">#EAF4FA</color>         <!-- azul hielo -->
+
+    <color name="texto_principal">#172B4D</color>
+    <color name="texto_secundario">#3D5170</color>
+    <color name="texto_hint">#6B7C93</color>
+    <color name="fondo_pantalla">#FFFFFF</color>
+    <color name="fondo_suave">#EAF4FA</color>
+    <color name="borde_campo">#8EDCE8</color>
+    <color name="borde_opcion">#16C5D5</color>
+    <color name="deshabilitado">#B4C6D3</color>
+
+    <color name="exito">#0E7C88</color>
+    <color name="peligro">#172B4D</color>
+    <color name="humedad">#0E7C88</color>
+    <color name="temperatura">#172B4D</color>
+    <color name="temperatura_baja">#0E7C88</color>
+
+    <!-- SweetAlert: se sobrescriben los colores de la librería para usar la misma paleta -->
+    <color name="blue_btn_bg_color">#172B4D</color>
+    <color name="blue_btn_bg_pressed_color">#0E7C88</color>
+    <color name="red_btn_bg_color">#172B4D</color>
+    <color name="red_btn_bg_pressed_color">#0E7C88</color>
+    <color name="success_stroke_color">#16C5D5</color>
+    <color name="trans_success_stroke_color">#3316C5D5</color>
+    <color name="warning_stroke_color">#0E7C88</color>
+    <color name="error_stroke_color">#172B4D</color>
+    <color name="custom_float_bg">#172B4D</color>
+    <color name="title_color">#172B4D</color>
+    <color name="text_color">#3D5170</color>
+</resources>

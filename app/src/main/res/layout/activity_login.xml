@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizLogin"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".ui.auth.LoginActivity">
+
+    <LinearLayout
+        style="@style/AppIoT.Contenedor"
+        android:layout_height="match_parent"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/imgLogo"
+            style="@style/AppIoT.Logo"
+            android:layout_width="140dp"
+            android:layout_height="140dp" />
+
+        <TextView
+            android:id="@+id/tvBienvenido"
+            style="@style/AppIoT.Titulo"
+            android:text="@string/login_bienvenida" />
+
+        <EditText
+            android:id="@+id/etUsuario"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="emailAddress"
+            android:hint="@string/hint_usuario"
+            android:imeOptions="actionNext"
+            android:inputType="textEmailAddress" />
+
+        <EditText
+            android:id="@+id/etClave"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="password"
+            android:hint="@string/hint_clave"
+            android:imeOptions="actionDone"
+            android:inputType="textPassword" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnIngresar"
+            style="@style/AppIoT.Boton"
+            android:text="@string/btn_ingresar" />
+
+        <TextView
+            android:id="@+id/tvRegistrarme"
+            style="@style/AppIoT.Enlace"
+            android:layout_marginTop="8dp"
+            android:text="@string/link_registrarme" />
+
+        <TextView
+            android:id="@+id/tvOlvideContrasena"
+            style="@style/AppIoT.Enlace"
+            android:text="@string/link_olvide_contrasena"
+            android:textColor="@color/marca_azul_oscuro" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    12.- DATOS DEL DESARROLLADOR(ES)
+    Cada posición de los arreglos corresponde a un integrante (agregar más <item> para más integrantes).
+    Si el GitHub o el correo quedan vacíos, su botón no se muestra.
+-->
+<resources>
+    <string-array name="dev_nombres">
+        <item>Silvana Bastida</item>
+        <item>Benjamín Caba</item>
+    </string-array>
+    <string-array name="dev_roles">
+        <item>Frontend</item>
+        <item>Backend</item>
+    </string-array>
+    <string-array name="dev_correos">
+        <item>silvana.bastida@inacapmail.cl</item>
+        <item>benjamin.caba@inacapmail.cl</item>
+    </string-array>
+    <string-array name="dev_instituciones">
+        <item>INACAP</item>
+        <item>INACAP</item>
+    </string-array>
+    <string-array name="dev_github">
+        <item>https://github.com/silvana-bast</item>
+        <item>https://github.com/bcabam</item>
+    </string-array>
+</resources>

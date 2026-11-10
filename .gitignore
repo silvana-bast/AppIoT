@@ -1,0 +1,54 @@
+# ===========================================
+#  .gitignore - AppIoT (Android Studio / Gradle / Kotlin)
+# ===========================================
+
+# --- Compilación y cachés de Gradle ---
+.gradle/
+build/
+/captures
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# --- Configuración local (ruta del SDK, URL de la API) ---
+local.properties
+
+# --- Android Studio / IntelliJ ---
+# Se excluye completa: contiene configuración personal del equipo
+# (workspace, serial del teléfono, rutas locales). Android Studio
+# la vuelve a generar al abrir el proyecto.
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- Archivos generados / binarios ---
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output-metadata.json
+
+# --- Firma y credenciales (nunca subir) ---
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+google-services.json
+.env
+.env.*
+
+# --- Material del curso (no se publica) ---
+documentacion/*.pdf
+
+# --- Logs y volcados ---
+*.log
+*.hprof
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini

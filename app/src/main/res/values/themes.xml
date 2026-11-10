@@ -1,0 +1,22 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema claro fijo: las maquetas de la pauta son de fondo blanco. -->
+    <style name="Base.Theme.AppIot" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/marca_azul</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/marca_azul_oscuro</item>
+        <item name="colorAccent">@color/marca_cian</item>
+        <item name="android:colorBackground">@color/fondo_pantalla</item>
+        <item name="android:windowBackground">@color/fondo_pantalla</item>
+        <item name="android:windowAnimationStyle">@style/Animacion.AppIoT</item>
+    </style>
+
+    <style name="Theme.AppIot" parent="Base.Theme.AppIot" />
+
+    <!-- Transición coherente entre todas las Activities -->
+    <style name="Animacion.AppIoT" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/entrar_derecha</item>
+        <item name="android:activityOpenExitAnimation">@anim/salir_izquierda</item>
+        <item name="android:activityCloseEnterAnimation">@anim/entrar_izquierda</item>
+        <item name="android:activityCloseExitAnimation">@anim/salir_derecha</item>
+    </style>
+</resources>

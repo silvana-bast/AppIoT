@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de integrante: franja superior azul hielo detrás del avatar, cuerpo blanco y borde celeste -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="@color/white" />
+            <stroke android:width="1dp" android:color="@color/borde_campo" />
+            <corners android:radius="18dp" />
+        </shape>
+    </item>
+    <item android:gravity="top" android:height="72dp" android:left="1dp" android:right="1dp" android:top="1dp">
+        <shape>
+            <solid android:color="@color/marca_hielo" />
+            <corners android:topLeftRadius="17dp" android:topRightRadius="17dp" />
+        </shape>
+    </item>
+</layer-list>

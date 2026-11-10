@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 10.- MODIFICAR Y ELIMINAR USUARIO -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizModificar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".ui.usuarios.ModificarUsuarioActivity">
+
+    <LinearLayout style="@style/AppIoT.Contenedor">
+
+        <ImageView style="@style/AppIoT.Logo" />
+
+        <TextView
+            style="@style/AppIoT.Titulo"
+            android:text="@string/modificar_titulo" />
+
+        <EditText
+            android:id="@+id/etNombres"
+            style="@style/AppIoT.Campo"
+            android:hint="@string/hint_nombres"
+            android:imeOptions="actionNext"
+            android:importantForAutofill="no"
+            android:inputType="textPersonName|textCapWords" />
+
+        <EditText
+            android:id="@+id/etApellidos"
+            style="@style/AppIoT.Campo"
+            android:hint="@string/hint_apellidos"
+            android:imeOptions="actionNext"
+            android:importantForAutofill="no"
+            android:inputType="textPersonName|textCapWords" />
+
+        <EditText
+            android:id="@+id/etEmail"
+            style="@style/AppIoT.Campo"
+            android:hint="@string/hint_email_registro"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:inputType="textEmailAddress" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnModificar"
+                style="@style/AppIoT.Boton.Exito"
+                android:layout_width="0dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:text="@string/btn_modificar" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEliminar"
+                style="@style/AppIoT.Boton.Peligro"
+                android:layout_width="0dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:minWidth="0dp"
+                android:text="@string/btn_eliminar" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

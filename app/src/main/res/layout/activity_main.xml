@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 6.- MENÚ PRINCIPAL -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".ui.menu.MainActivity">
+
+    <LinearLayout style="@style/AppIoT.Contenedor">
+
+        <ImageView style="@style/AppIoT.Logo" />
+
+        <TextView
+            android:id="@+id/tvFechaHora"
+            style="@style/AppIoT.Titulo"
+            android:layout_marginBottom="20dp"
+            android:textSize="14sp"
+            tools:text="Fecha/Hora: 16-10-2025, 20:25:30" />
+
+        <!-- Opción 1: CRUD de Usuarios -->
+        <FrameLayout
+            android:id="@+id/opcionCrud"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="12dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="40dp"
+                android:background="@drawable/bg_opcion_menu"
+                android:duplicateParentState="true"
+                android:gravity="center"
+                android:paddingStart="40dp"
+                android:paddingEnd="8dp"
+                android:text="@string/menu_crud_usuario"
+                android:textColor="@color/texto_secundario"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_gravity="center_vertical"
+                android:background="@drawable/bg_circulo_icono"
+                android:importantForAccessibility="no"
+                android:padding="12dp"
+                android:src="@drawable/ic_menu_usuarios" />
+        </FrameLayout>
+
+        <!-- Opción 2: Ver datos de sensores -->
+        <FrameLayout
+            android:id="@+id/opcionSensores"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="20dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="40dp"
+                android:background="@drawable/bg_opcion_menu"
+                android:duplicateParentState="true"
+                android:gravity="center"
+                android:paddingStart="40dp"
+                android:paddingEnd="8dp"
+                android:text="@string/menu_datos_sensor"
+                android:textColor="@color/texto_secundario"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_gravity="center_vertical"
+                android:background="@drawable/bg_circulo_icono"
+                android:importantForAccessibility="no"
+                android:padding="12dp"
+                android:src="@drawable/ic_menu_sensores" />
+        </FrameLayout>
+
+        <!-- Opción 3: Datos del desarrollador -->
+        <FrameLayout
+            android:id="@+id/opcionDesarrollador"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="20dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="40dp"
+                android:background="@drawable/bg_opcion_menu"
+                android:duplicateParentState="true"
+                android:gravity="center"
+                android:paddingStart="40dp"
+                android:paddingEnd="8dp"
+                android:text="@string/menu_desarrollador"
+                android:textColor="@color/texto_secundario"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="76dp"
+                android:layout_height="76dp"
+                android:layout_gravity="center_vertical"
+                android:background="@drawable/bg_circulo_icono"
+                android:importantForAccessibility="no"
+                android:padding="12dp"
+                android:src="@drawable/ic_menu_desarrollador" />
+        </FrameLayout>
+    </LinearLayout>
+</ScrollView>

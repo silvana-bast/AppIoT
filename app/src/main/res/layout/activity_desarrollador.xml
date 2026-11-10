@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 12.- DATOS DEL DESARROLLADOR(ES) (solo lectura) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizDesarrollador"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".ui.desarrollador.DesarrolladorActivity">
+
+    <LinearLayout style="@style/AppIoT.Contenedor">
+
+        <ImageView style="@style/AppIoT.Logo" />
+
+        <TextView
+            style="@style/AppIoT.Titulo"
+            android:layout_marginBottom="0dp"
+            android:text="@string/desarrollador_titulo"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="@string/desarrollador_subtitulo"
+            android:textColor="@color/texto_secundario"
+            android:textSize="14sp" />
+
+        <!-- Acento turquesa bajo el título -->
+        <View
+            android:layout_width="48dp"
+            android:layout_height="3dp"
+            android:layout_marginTop="10dp"
+            android:background="@color/marca_cian" />
+
+        <!-- Se llena con una tarjeta (item_desarrollador) por integrante.
+             En pantallas anchas (sw600dp) las tarjetas se ubican lado a lado. -->
+        <LinearLayout
+            android:id="@+id/contenedorDesarrolladores"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="vertical" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVolver"
+            style="@style/AppIoT.Boton.Secundario"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_volver_menu" />
+    </LinearLayout>
+</ScrollView>

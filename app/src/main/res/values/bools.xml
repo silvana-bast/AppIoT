@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Teléfonos: tarjetas del equipo una bajo otra -->
+    <bool name="equipo_en_fila">false</bool>
+</resources>

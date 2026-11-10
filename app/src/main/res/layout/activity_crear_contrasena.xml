@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizCrear"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".ui.auth.CrearContrasenaActivity">
+
+    <LinearLayout style="@style/AppIoT.Contenedor">
+
+        <ImageView style="@style/AppIoT.Logo" />
+
+        <TextView
+            style="@style/AppIoT.Titulo"
+            android:text="@string/crear_titulo" />
+
+        <EditText
+            android:id="@+id/etClave"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="newPassword"
+            android:hint="@string/hint_clave"
+            android:imeOptions="actionNext"
+            android:inputType="textPassword" />
+
+        <EditText
+            android:id="@+id/etRepetirClave"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="newPassword"
+            android:hint="@string/hint_repetir_clave"
+            android:imeOptions="actionDone"
+            android:inputType="textPassword" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCrear"
+            style="@style/AppIoT.Boton"
+            android:text="@string/btn_crear" />
+    </LinearLayout>
+</ScrollView>

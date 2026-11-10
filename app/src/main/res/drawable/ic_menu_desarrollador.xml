@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono "código" (datos del desarrollador) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="@color/marca_azul_oscuro"
+        android:strokeWidth="1.4" android:strokeLineJoin="round"
+        android:pathData="M3,3h8l2,2h8v16H3z" />
+    <path android:fillColor="@color/marca_cian" android:pathData="M3.7,10h16.6v6H3.7z" />
+    <path android:fillColor="@color/white" android:pathData="M7,11h10v4H7z" />
+    <path android:fillColor="@color/marca_azul_oscuro"
+        android:pathData="M10.2,14.6L8.6,13l1.6,-1.6 -0.5,-0.5L7.6,13l2.1,2.1zM13.8,14.6l1.6,-1.6 -1.6,-1.6 0.5,-0.5 2.1,2.1 -2.1,2.1zM11.4,15.3l0.9,-4.6h0.6l-0.9,4.6z" />
+</vector>

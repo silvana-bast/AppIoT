@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizRegistro"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".ui.auth.RegistroActivity">
+
+    <LinearLayout style="@style/AppIoT.Contenedor">
+
+        <ImageView style="@style/AppIoT.Logo" />
+
+        <TextView
+            style="@style/AppIoT.Titulo"
+            android:text="@string/registro_titulo" />
+
+        <EditText
+            android:id="@+id/etNombres"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="personGivenName"
+            android:hint="@string/hint_nombres"
+            android:imeOptions="actionNext"
+            android:inputType="textPersonName|textCapWords" />
+
+        <EditText
+            android:id="@+id/etApellidos"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="personFamilyName"
+            android:hint="@string/hint_apellidos"
+            android:imeOptions="actionNext"
+            android:inputType="textPersonName|textCapWords" />
+
+        <EditText
+            android:id="@+id/etEmail"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="emailAddress"
+            android:hint="@string/hint_email_registro"
+            android:imeOptions="actionNext"
+            android:inputType="textEmailAddress" />
+
+        <EditText
+            android:id="@+id/etClave"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="newPassword"
+            android:hint="@string/hint_clave"
+            android:imeOptions="actionNext"
+            android:inputType="textPassword" />
+
+        <EditText
+            android:id="@+id/etRepetirClave"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="newPassword"
+            android:hint="@string/hint_repetir_clave"
+            android:imeOptions="actionDone"
+            android:inputType="textPassword" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRegistrar"
+            style="@style/AppIoT.Boton"
+            android:text="@string/btn_registrar" />
+    </LinearLayout>
+</ScrollView>

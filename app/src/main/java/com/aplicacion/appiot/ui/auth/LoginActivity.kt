@@ -1,0 +1,96 @@
+package com.aplicacion.appiot.ui.auth
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.inputmethod.EditorInfo
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import com.aplicacion.appiot.R
+import com.aplicacion.appiot.data.UsuarioRepository
+import com.aplicacion.appiot.databinding.ActivityLoginBinding
+import com.aplicacion.appiot.ui.menu.MainActivity
+import com.aplicacion.appiot.util.Alertas
+import com.aplicacion.appiot.util.Constantes
+import com.aplicacion.appiot.util.ValidacionFormulario
+import com.aplicacion.appiot.util.aplicarInsets
+import com.aplicacion.appiot.util.ocultarTeclado
+import com.aplicacion.appiot.util.texto
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/**
+ * 2.- LOGIN: Usuario/Email + Contraseña, con Ingresar, Registrarse y Recuperar contraseña.
+ * Valida campos en blanco, formato de email y contraseña robusta, bloquea el botón durante
+ * el envío y muestra todos los mensajes con SweetAlert.
+ */
+class LoginActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityLoginBinding
+    private lateinit var repositorio: UsuarioRepository
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        binding = ActivityLoginBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        binding.root.aplicarInsets()
+        repositorio = UsuarioRepository(this)
+
+        binding.btnIngresar.setOnClickListener { intentarIngreso() }
+        binding.etClave.setOnEditorActionListener { _, accion, _ ->
+            if (accion == EditorInfo.IME_ACTION_DONE) { intentarIngreso(); true } else false
+        }
+        binding.tvRegistrarme.setOnClickListener {
+            startActivity(Intent(this, RegistroActivity::class.java))
+        }
+        binding.tvOlvideContrasena.setOnClickListener {
+            startActivity(Intent(this, RecuperarActivity::class.java))
+        }
+    }
+
+    private fun intentarIngreso() {
+        if (!binding.btnIngresar.isEnabled) return
+        ocultarTeclado()
+        val etUsuario = binding.etUsuario
+        val etClave = binding.etClave
+
+        val valido = ValidacionFormulario.obligatorios(
+            this,
+            etUsuario to getString(R.string.campo_usuario),
+            etClave to getString(R.string.campo_clave)
+        ) && ValidacionFormulario.email(this, etUsuario) &&
+            ValidacionFormulario.claveRobusta(this, etClave)
+        if (!valido) return
+
+        val email = etUsuario.texto
+        val clave = etClave.text.toString()
+
+        // Envío simulado: el botón queda bloqueado mientras se "valida" en el servidor.
+        binding.btnIngresar.isEnabled = false
+        val progreso = Alertas.progreso(this, getString(R.string.login_validando))
+        lifecycleScope.launch {
+            delay(Constantes.DEMORA_LOGIN_MS)
+            val usuario = repositorio.autenticar(email, clave)
+            progreso?.dismissWithAnimation()
+            binding.btnIngresar.isEnabled = true
+            if (usuario == null) {
+                binding.etClave.text?.clear()
+                Alertas.error(
+                    this@LoginActivity,
+                    getString(R.string.titulo_acceso_denegado),
+                    getString(R.string.login_error_credenciales)
+                ) { binding.etClave.requestFocus() }
+            } else {
+                Alertas.exito(
+                    this@LoginActivity,
+                    getString(R.string.titulo_exito),
+                    getString(R.string.login_exito, usuario.nombres)
+                ) {
+                    startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+                    finish()
+                }
+            }
+        }
+    }
+}

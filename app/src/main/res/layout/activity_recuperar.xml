@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizRecuperar"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".ui.auth.RecuperarActivity">
+
+    <LinearLayout style="@style/AppIoT.Contenedor">
+
+        <ImageView style="@style/AppIoT.Logo" />
+
+        <TextView
+            style="@style/AppIoT.Titulo"
+            android:text="@string/recuperar_titulo" />
+
+        <EditText
+            android:id="@+id/etEmail"
+            style="@style/AppIoT.Campo"
+            android:autofillHints="emailAddress"
+            android:hint="@string/hint_email"
+            android:imeOptions="actionDone"
+            android:inputType="textEmailAddress" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRecuperar"
+            style="@style/AppIoT.Boton"
+            android:text="@string/btn_recuperar" />
+
+        <!-- Sección del código: visible solo después de presionar RECUPERAR -->
+        <LinearLayout
+            android:id="@+id/seccionCodigo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                style="@style/AppIoT.Titulo"
+                android:layout_marginTop="0dp"
+                android:text="@string/recuperar_ingrese_codigo" />
+
+            <LinearLayout
+                android:id="@+id/contenedorDigitos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText android:id="@+id/etDigito1" style="@style/AppIoT.DigitoCodigo" />
+                <EditText android:id="@+id/etDigito2" style="@style/AppIoT.DigitoCodigo" />
+                <EditText android:id="@+id/etDigito3" style="@style/AppIoT.DigitoCodigo" />
+                <EditText android:id="@+id/etDigito4" style="@style/AppIoT.DigitoCodigo" />
+                <EditText android:id="@+id/etDigito5" style="@style/AppIoT.DigitoCodigo" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvTemporizador"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:accessibilityLiveRegion="polite"
+                android:textColor="@color/texto_secundario"
+                android:textSize="14sp"
+                tools:text="59 segundos" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

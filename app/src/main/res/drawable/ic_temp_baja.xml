@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Termómetro de temperatura BAJA: mercurio azul y copo de nieve -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#FFFFFF" android:strokeColor="#172B4D" android:strokeWidth="1.6" android:pathData="M20,10a4,4 0,0 1,8 0v19.5a8,8 0,1 1,-8 0z"/><path android:fillColor="#00000000" android:strokeColor="#172B4D" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M32,12h4M32,16h3M32,20h4M32,24h3"/>
+    <path android:fillColor="#8EDCE8" android:pathData="M22.5,26h3v5h-3z"/>
+    <path android:fillColor="#8EDCE8" android:pathData="M24,36m-5.5,0a5.5,5.5 0,1 0,11 0a5.5,5.5 0,1 0,-11 0"/>
+    <path android:fillColor="#EAF4FA" android:strokeColor="#172B4D" android:strokeWidth="1" android:pathData="M10,12m-6.5,0a6.5,6.5 0,1 0,13 0a6.5,6.5 0,1 0,-13 0"/>
+    <path android:fillColor="#00000000" android:strokeColor="#16C5D5" android:strokeWidth="1.3" android:strokeLineCap="round" android:pathData="M10,7v10M5.7,9.5l8.6,5M5.7,14.5l8.6,-5M8.6,7.6L10,8.8 11.4,7.6M8.6,16.4L10,15.2 11.4,16.4"/>
+</vector>

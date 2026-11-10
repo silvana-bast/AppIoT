@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tarjeta de un integrante del equipo -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="16dp"
+    android:background="@drawable/bg_tarjeta_equipo"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="16dp">
+
+    <!-- Avatar con las iniciales del integrante -->
+    <TextView
+        android:id="@+id/tvIniciales"
+        android:layout_width="88dp"
+        android:layout_height="88dp"
+        android:background="@drawable/bg_avatar_iniciales"
+        android:gravity="center"
+        android:textColor="@color/white"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        tools:text="SB" />
+
+    <TextView
+        android:id="@+id/tvNombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:textColor="@color/texto_principal"
+        android:textSize="19sp"
+        android:textStyle="bold"
+        tools:text="Silvana Bastida" />
+
+    <TextView
+        android:id="@+id/tvRol"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_chip_rol"
+        android:paddingStart="14dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="4dp"
+        android:textColor="@color/marca_azul"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="Rol: Frontend" />
+
+    <TextView
+        android:id="@+id/tvInstitucion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:textColor="@color/texto_secundario"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="INACAP" />
+
+    <TextView
+        android:id="@+id/tvCorreo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:gravity="center"
+        android:textColor="@color/texto_secundario"
+        android:textSize="13sp"
+        tools:text="silvana.bastida@inacapmail.cl" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="@color/marca_hielo" />
+
+    <!-- Acciones: GitHub y correo -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:id="@+id/accionGithub"
+            style="@style/AppIoT.AccionContacto">
+
+            <ImageView
+                style="@style/AppIoT.AccionContacto.Icono"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_github" />
+
+            <TextView
+                style="@style/AppIoT.AccionContacto.Texto"
+                android:text="@string/dev_github" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/accionCorreo"
+            style="@style/AppIoT.AccionContacto">
+
+            <ImageView
+                style="@style/AppIoT.AccionContacto.Icono"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_correo" />
+
+            <TextView
+                style="@style/AppIoT.AccionContacto.Texto"
+                android:text="@string/dev_correo" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

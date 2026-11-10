@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tablets y pantallas anchas: tarjetas del equipo lado a lado -->
+    <bool name="equipo_en_fila">true</bool>
+</resources>

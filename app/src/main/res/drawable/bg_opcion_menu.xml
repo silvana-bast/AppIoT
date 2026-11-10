@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opción del menú principal: borde turquesa redondeado como en la maqueta -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#3316C5D5">
+    <item>
+        <shape>
+            <solid android:color="@color/white" />
+            <stroke android:width="2dp" android:color="@color/borde_opcion" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+</ripple>
