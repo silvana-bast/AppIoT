@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Opción del menú principal: borde turquesa redondeado como en la maqueta -->
+<!-- Opción del menú principal: borde azul redondeado como en la maqueta -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#3316C5D5">
+    android:color="@color/azul_principal_20">
     <item>
         <shape>
             <solid android:color="@color/white" />

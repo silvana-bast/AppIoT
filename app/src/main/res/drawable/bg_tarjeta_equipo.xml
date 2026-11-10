@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Tarjeta de integrante: franja superior azul hielo detrás del avatar, cuerpo blanco y borde celeste -->
+<!-- Tarjeta de integrante: franja superior azul claro detrás del avatar, cuerpo blanco y borde azul claro -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape>
             <solid android:color="@color/white" />
-            <stroke android:width="1dp" android:color="@color/borde_campo" />
+            <stroke android:width="1dp" android:color="@color/borde_tarjeta" />
             <corners android:radius="18dp" />
         </shape>
     </item>

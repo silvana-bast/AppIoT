@@ -11,6 +11,23 @@ import com.aplicacion.appiot.R
  */
 object ValidacionFormulario {
 
+    /**
+     * Normaliza en pantalla los datos personales antes de validarlos (Registro y Modificar):
+     * nombres/apellidos con formato de nombre propio, RUT con puntos, guion y K mayúscula y
+     * email en minúsculas, sin espacios sobrantes. Las contraseñas NO pasan por aquí: se
+     * respetan tal cual se escribieron.
+     */
+    fun normalizarDatosPersonales(nombres: EditText, apellidos: EditText, rut: EditText, email: EditText) {
+        nombres.reemplazarSiCambia(Validador.formatearNombre(nombres.text?.toString().orEmpty()))
+        apellidos.reemplazarSiCambia(Validador.formatearNombre(apellidos.text?.toString().orEmpty()))
+        rut.reemplazarSiCambia(Validador.normalizarRut(rut.text?.toString().orEmpty()))
+        email.reemplazarSiCambia(Validador.normalizarEmail(email.text?.toString().orEmpty()))
+    }
+
+    private fun EditText.reemplazarSiCambia(valor: String) {
+        if (text?.toString() != valor) setText(valor)
+    }
+
     /** campos: pares (EditText, nombre legible). */
     fun obligatorios(activity: Activity, vararg campos: Pair<EditText, String>): Boolean {
         val vacios = campos.filter { it.first.text.isNullOrBlank() }
@@ -27,6 +44,15 @@ object ValidacionFormulario {
     fun email(activity: Activity, campo: EditText): Boolean {
         if (Validador.esEmailValido(campo.texto)) return true
         val msg = activity.getString(R.string.msg_email_invalido)
+        Alertas.error(activity, activity.getString(R.string.titulo_formato_invalido), msg) {
+            campo.enfocarError(msg)
+        }
+        return false
+    }
+
+    fun rut(activity: Activity, campo: EditText): Boolean {
+        if (Validador.esRutValido(campo.texto)) return true
+        val msg = activity.getString(R.string.msg_rut_invalido)
         Alertas.error(activity, activity.getString(R.string.titulo_formato_invalido), msg) {
             campo.enfocarError(msg)
         }

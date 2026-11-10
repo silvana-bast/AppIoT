@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Linterna ENCENDIDA: cuerpo amarillo y haz de luz -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#FFF59D" android:pathData="M16,18L8,2h32l-8,16z"/>
-    <path android:fillColor="#00000000" android:strokeColor="#FBC02D" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M24,4v9M15,6l4,8M33,6l-4,8"/>
-    <path android:fillColor="#172B4D" android:strokeColor="#172B4D" android:strokeWidth="1.4" android:pathData="M15,18h18l-3,8H18z"/>
-    <path android:fillColor="#FFCA28" android:strokeColor="#172B4D" android:strokeWidth="1.4" android:pathData="M19,26h10v17a2,2 0,0 1,-2,2h-6a2,2 0,0 1,-2,-2z"/>
-    <path android:fillColor="#16C5D5" android:strokeColor="#172B4D" android:strokeWidth="1" android:pathData="M22,30h4v5h-4z"/>
+    <path android:fillColor="@color/ilustracion_luz_suave" android:pathData="M16,18L8,2h32l-8,16z"/>
+    <path android:fillColor="@android:color/transparent" android:strokeColor="@color/ilustracion_luz_borde" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M24,4v9M15,6l4,8M33,6l-4,8"/>
+    <path android:fillColor="@color/azul_oscuro" android:strokeColor="@color/azul_oscuro" android:strokeWidth="1.4" android:pathData="M15,18h18l-3,8H18z"/>
+    <path android:fillColor="@color/ilustracion_luz_intensa" android:strokeColor="@color/azul_oscuro" android:strokeWidth="1.4" android:pathData="M19,26h10v17a2,2 0,0 1,-2,2h-6a2,2 0,0 1,-2,-2z"/>
+    <path android:fillColor="@color/azul_secundario" android:strokeColor="@color/azul_oscuro" android:strokeWidth="1" android:pathData="M22,30h4v5h-4z"/>
 </vector>

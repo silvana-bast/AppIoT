@@ -16,12 +16,11 @@ import com.aplicacion.appiot.databinding.ActivitySensoresBinding
 import com.aplicacion.appiot.util.Alertas
 import com.aplicacion.appiot.util.Constantes
 import com.aplicacion.appiot.util.aplicarInsets
+import com.aplicacion.appiot.util.formatearFechaHora
+import com.aplicacion.appiot.util.iniciarReloj
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.text.DecimalFormat
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /**
  * 11.- DATOS DE SENSORES:
@@ -29,6 +28,7 @@ import java.util.Locale
  * 2. La imagen del termómetro cambia automáticamente entre temperatura alta y baja.
  * 3. Ampolleta: alterna imagen encendida/apagada al presionarla.
  * 4. Linterna: alterna imagen encendida/apagada al presionarla.
+ * Arriba muestra la fecha/hora en vivo (reloj independiente de la API) y la de la última consulta.
  */
 class SensoresActivity : AppCompatActivity() {
 
@@ -38,7 +38,6 @@ class SensoresActivity : AppCompatActivity() {
     private var linternaEncendida = false
     private var errorMostrado = false
     private val formatoNumero = DecimalFormat("0.#")
-    private val formatoHora = SimpleDateFormat("HH:mm:ss", Locale.getDefault())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,6 +50,9 @@ class SensoresActivity : AppCompatActivity() {
         linternaEncendida = savedInstanceState?.getBoolean(KEY_LINTERNA) ?: false
         pintarAmpolleta()
         pintarLinterna()
+
+        // Reloj en su propia corrutina: sigue avanzando aunque la API tarde o falle.
+        iniciarReloj { binding.tvFechaHora.text = getString(R.string.menu_fecha_hora, it) }
 
         binding.controlAmpolleta.setOnClickListener {
             ampolletaEncendida = !ampolletaEncendida
@@ -118,7 +120,7 @@ class SensoresActivity : AppCompatActivity() {
             ?: getString(R.string.sensores_sin_dato)
         if (temp != null) pintarTemperatura(temp >= Constantes.UMBRAL_TEMPERATURA_ALTA)
 
-        binding.tvActualizado.text = getString(R.string.sensores_actualizado, formatoHora.format(Date()))
+        binding.tvActualizado.text = getString(R.string.sensores_actualizado, formatearFechaHora())
     }
 
     private fun pintarTemperatura(alta: Boolean) {

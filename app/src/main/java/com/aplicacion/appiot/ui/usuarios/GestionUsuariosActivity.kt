@@ -6,6 +6,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.aplicacion.appiot.databinding.ActivityGestionUsuariosBinding
 import com.aplicacion.appiot.ui.auth.RegistroActivity
+import com.aplicacion.appiot.util.Constantes
 import com.aplicacion.appiot.util.aplicarInsets
 
 /**
@@ -24,7 +25,10 @@ class GestionUsuariosActivity : AppCompatActivity() {
         binding.root.aplicarInsets()
 
         binding.btnIngresarUsuarios.setOnClickListener {
-            startActivity(Intent(this, RegistroActivity::class.java))
+            // Flujo con sesión iniciada: al terminar vuelve aquí, sin pasar por el Login.
+            startActivity(
+                Intent(this, RegistroActivity::class.java).putExtra(Constantes.EXTRA_DESDE_SESION, true)
+            )
         }
         binding.btnListarUsuarios.setOnClickListener {
             startActivity(Intent(this, ListarUsuariosActivity::class.java))

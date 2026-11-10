@@ -1,14 +1,49 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Tema claro fijo: las maquetas de la pauta son de fondo blanco. -->
-    <style name="Base.Theme.AppIot" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/marca_azul</item>
+    <!--
+        Identidad visual "Azul tecnológico" (Material 3 sobre vistas XML).
+        Se define una sola vez aquí; values-night/themes.xml hereda de este mismo estilo
+        para mantener el tema claro en modo noche sin repetir los colores.
+    -->
+    <style name="Paleta.AppIot" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Colores de Material 3 -->
+        <item name="colorPrimary">@color/azul_principal</item>
         <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/marca_azul_oscuro</item>
-        <item name="colorAccent">@color/marca_cian</item>
+        <item name="colorPrimaryContainer">@color/fondo_azul</item>
+        <item name="colorOnPrimaryContainer">@color/azul_oscuro</item>
+        <item name="colorSecondary">@color/azul_secundario</item>
+        <item name="colorOnSecondary">@color/texto_principal</item>
+        <item name="colorSecondaryContainer">@color/borde</item>
+        <item name="colorOnSecondaryContainer">@color/azul_oscuro</item>
+        <item name="colorTertiary">@color/azul_oscuro</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorAccent">@color/azul_secundario</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/texto_principal</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
+        <item name="colorOutline">@color/celeste_claro</item>
+        <item name="colorOutlineVariant">@color/borde</item>
+        <item name="colorOnBackground">@color/texto_principal</item>
+
+        <!-- Controles: cursor, selección de texto, efecto al tocar -->
+        <item name="colorControlActivated">@color/azul_principal</item>
+        <item name="colorControlHighlight">@color/azul_principal_20</item>
+        <item name="android:textColorHighlight">@color/celeste_claro</item>
+        <item name="android:textColorLink">@color/azul_principal</item>
+
+        <!-- Textos por jerarquía -->
+        <item name="android:textColorPrimary">@color/texto_principal</item>
+        <item name="android:textColorSecondary">@color/texto_secundario</item>
+
+        <!-- Fondo de las pantallas -->
         <item name="android:colorBackground">@color/fondo_pantalla</item>
         <item name="android:windowBackground">@color/fondo_pantalla</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+
         <item name="android:windowAnimationStyle">@style/Animacion.AppIoT</item>
     </style>
+
+    <style name="Base.Theme.AppIot" parent="Paleta.AppIot" />
 
     <style name="Theme.AppIot" parent="Base.Theme.AppIot" />
 

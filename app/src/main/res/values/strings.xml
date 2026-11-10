@@ -16,6 +16,8 @@
     <string name="msg_contrasena_requisitos">La contraseña debe tener:\n%1$s</string>
     <string name="msg_no_coinciden">Ambas contraseñas deben ser idénticas.</string>
     <string name="msg_solo_letras">%1$s solo puede contener letras y espacios.</string>
+    <string name="msg_rut_invalido">Ingresa un RUT válido con su dígito verificador, por ejemplo 12.345.678-5.</string>
+    <string name="msg_rut_duplicado">Ya existe un usuario registrado con ese RUT.</string>
     <string name="msg_email_duplicado">Ya existe un usuario registrado con ese correo.</string>
     <string name="req_longitud">• Al menos 8 caracteres</string>
     <string name="req_mayuscula">• Al menos 1 letra mayúscula</string>
@@ -29,6 +31,7 @@
     <string name="campo_repetir_clave">Repetir clave</string>
     <string name="campo_nombres">Nombres</string>
     <string name="campo_apellidos">Apellidos</string>
+    <string name="campo_rut">RUT</string>
 
     <!-- 1. Splash -->
     <string name="splash_eslogan">Monitoreo inteligente IoT</string>
@@ -44,6 +47,8 @@
     <string name="login_validando">Validando credenciales…</string>
     <string name="login_error_credenciales">Usuario o contraseña incorrectos.</string>
     <string name="login_exito">Hola, %1$s. Inicio de sesión correcto.</string>
+    <!-- No se registra el género del usuario, por eso se usa la forma inclusiva -->
+    <string name="menu_bienvenida">¡Bienvenido/a, %1$s!</string>
     <string name="titulo_acceso_denegado">Acceso denegado</string>
 
     <!-- 3 y 4. Recuperar / Crear contraseña -->
@@ -70,9 +75,11 @@
     <string name="registro_titulo">REGISTRO DE USUARIO</string>
     <string name="hint_nombres">INGRESE NOMBRES</string>
     <string name="hint_apellidos">INGRESE APELLIDOS</string>
+    <string name="hint_rut">INGRESE RUT (EJ: 12.345.678-5)</string>
     <string name="hint_email_registro">INGRESE E-MAIL</string>
     <string name="btn_registrar">REGISTRAR</string>
     <string name="registro_exito">Usuario registrado correctamente. Ahora inicia sesión.</string>
+    <string name="registro_exito_sesion">Usuario registrado correctamente.</string>
 
     <!-- 6. Menú principal -->
     <string name="menu_fecha_hora">Fecha/Hora: %1$s</string>
@@ -95,6 +102,8 @@
     <string name="btn_modificar">MODIFICAR</string>
     <string name="btn_eliminar">ELIMINAR</string>
     <string name="modificar_exito">Los datos del usuario fueron actualizados.</string>
+    <string name="titulo_sin_cambios">Sin cambios</string>
+    <string name="msg_sin_cambios">No se realizaron cambios. No se guardaron datos</string>
     <string name="eliminar_confirmar_titulo">¿Eliminar usuario?</string>
     <string name="eliminar_confirmar_msg">Se eliminará a %1$s. Esta acción no se puede deshacer.</string>
     <string name="eliminar_si">Sí, eliminar</string>
@@ -111,7 +120,8 @@
     <string name="sensores_error_titulo">Sin conexión con la API</string>
     <string name="sensores_error_msg">No fue posible obtener los datos de los sensores.</string>
     <string name="sensores_sin_url">La URL de la API de sensores no está configurada (sensores.api.url en local.properties).</string>
-    <string name="sensores_actualizado">Actualizado: %1$s</string>
+    <string name="sensores_actualizado">Última consulta: %1$s</string>
+    <string name="sensores_sin_consulta">Última consulta: --</string>
     <string name="cd_humedad">Icono de humedad</string>
     <string name="cd_temp_alta">Temperatura alta</string>
     <string name="cd_temp_baja">Temperatura baja</string>

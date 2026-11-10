@@ -32,6 +32,16 @@
             android:inputType="textPersonName|textCapWords" />
 
         <EditText
+            android:id="@+id/etRut"
+            style="@style/AppIoT.Campo"
+            android:digits="0123456789kK.- "
+            android:hint="@string/hint_rut"
+            android:imeOptions="actionNext"
+            android:importantForAutofill="no"
+            android:inputType="textCapCharacters|textNoSuggestions"
+            android:maxLength="12" />
+
+        <EditText
             android:id="@+id/etEmail"
             style="@style/AppIoT.Campo"
             android:autofillHints="emailAddress"

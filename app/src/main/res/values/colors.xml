@@ -1,46 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        ============================================================
+        PALETA OFICIAL "AZUL TECNOLÓGICO" (única fuente de códigos HEX)
+        Los demás recursos y archivos referencian estos colores; no
+        repetir códigos HEX en layouts, drawables ni código Kotlin.
+        ============================================================
+    -->
+    <color name="azul_principal">#2563EB</color>
+    <color name="azul_oscuro">#1D4ED8</color>
+    <color name="azul_secundario">#38BDF8</color>
+    <color name="celeste_claro">#93C5FD</color>
+    <color name="fondo_azul">#EFF6FF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="texto_principal">#1E293B</color>
+    <color name="texto_secundario">#64748B</color>
+    <color name="borde">#DBEAFE</color>
+
+    <!-- Variantes con transparencia (efecto al tocar / anillos de SweetAlert) -->
+    <color name="azul_principal_20">#332563EB</color>
+    <color name="azul_secundario_20">#3338BDF8</color>
+
+    <!-- Colores de ilustración de los íconos de sensores y hardware
+         (luz encendida, sol, casquillo metálico): no forman parte de la paleta de interfaz. -->
+    <color name="ilustracion_luz">#FFC107</color>
+    <color name="ilustracion_luz_intensa">#FFCA28</color>
+    <color name="ilustracion_luz_suave">#FFF59D</color>
+    <color name="ilustracion_luz_borde">#FBC02D</color>
+    <color name="ilustracion_metal">#B0BEC5</color>
+    <color name="ilustracion_metal_borde">#90A4AE</color>
+
     <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
 
     <!--
-        Paleta tecnológica AppIoT (combina con el robot de la marca):
-        azul marino #172B4D · turquesa #16C5D5 · celeste #8EDCE8 · azul hielo #EAF4FA · blanco #FFFFFF.
-        Turquesa oscuro #0E7C88 es un tono más profundo del turquesa, usado solo donde hay texto
-        sobre color o texto de color sobre blanco (el turquesa claro no alcanza contraste suficiente).
-        Los nombres de los recursos se mantienen para no tocar el código Kotlin.
+        ============================================================
+        ALIAS SEMÁNTICOS (los nombres se mantienen para no tocar el código Kotlin)
+        ============================================================
     -->
-    <color name="marca_azul_oscuro">#172B4D</color>   <!-- azul marino -->
-    <color name="marca_azul">#0E7C88</color>          <!-- turquesa oscuro (botón primario, enlaces, foco) -->
-    <color name="marca_cian">#16C5D5</color>          <!-- turquesa -->
-    <color name="marca_celeste">#8EDCE8</color>       <!-- celeste -->
-    <color name="marca_hielo">#EAF4FA</color>         <!-- azul hielo -->
+    <color name="marca_azul">@color/azul_principal</color>          <!-- botón primario, enlaces, foco -->
+    <color name="marca_azul_oscuro">@color/azul_oscuro</color>     <!-- botón presionado, íconos, textos destacados -->
+    <color name="marca_cian">@color/azul_secundario</color>
+    <color name="marca_celeste">@color/celeste_claro</color>
+    <color name="marca_hielo">@color/fondo_azul</color>
 
-    <color name="texto_principal">#172B4D</color>
-    <color name="texto_secundario">#3D5170</color>
-    <color name="texto_hint">#6B7C93</color>
-    <color name="fondo_pantalla">#FFFFFF</color>
-    <color name="fondo_suave">#EAF4FA</color>
-    <color name="borde_campo">#8EDCE8</color>
-    <color name="borde_opcion">#16C5D5</color>
-    <color name="deshabilitado">#B4C6D3</color>
+    <color name="texto_hint">@color/texto_secundario</color>
+    <color name="fondo_pantalla">@color/fondo_azul</color>
+    <color name="fondo_suave">@color/fondo_azul</color>
+    <color name="borde_campo">@color/celeste_claro</color>         <!-- campos de entrada -->
+    <color name="borde_tarjeta">@color/borde</color>               <!-- tarjetas, paneles y separadores -->
+    <color name="borde_opcion">@color/azul_secundario</color>      <!-- opciones del menú -->
+    <color name="deshabilitado">@color/celeste_claro</color>
 
-    <color name="exito">#0E7C88</color>
-    <color name="peligro">#172B4D</color>
-    <color name="humedad">#0E7C88</color>
-    <color name="temperatura">#172B4D</color>
-    <color name="temperatura_baja">#0E7C88</color>
+    <color name="exito">@color/azul_principal</color>
+    <color name="peligro">@color/azul_oscuro</color>
+    <color name="humedad">@color/azul_principal</color>
+    <color name="temperatura">@color/texto_principal</color>       <!-- temperatura alta -->
+    <color name="temperatura_baja">@color/azul_principal</color>
 
     <!-- SweetAlert: se sobrescriben los colores de la librería para usar la misma paleta -->
-    <color name="blue_btn_bg_color">#172B4D</color>
-    <color name="blue_btn_bg_pressed_color">#0E7C88</color>
-    <color name="red_btn_bg_color">#172B4D</color>
-    <color name="red_btn_bg_pressed_color">#0E7C88</color>
-    <color name="success_stroke_color">#16C5D5</color>
-    <color name="trans_success_stroke_color">#3316C5D5</color>
-    <color name="warning_stroke_color">#0E7C88</color>
-    <color name="error_stroke_color">#172B4D</color>
-    <color name="custom_float_bg">#172B4D</color>
-    <color name="title_color">#172B4D</color>
-    <color name="text_color">#3D5170</color>
+    <color name="blue_btn_bg_color">@color/azul_principal</color>
+    <color name="blue_btn_bg_pressed_color">@color/azul_oscuro</color>
+    <color name="red_btn_bg_color">@color/azul_oscuro</color>
+    <color name="red_btn_bg_pressed_color">@color/texto_principal</color>
+    <color name="success_stroke_color">@color/azul_secundario</color>
+    <color name="trans_success_stroke_color">@color/azul_secundario_20</color>
+    <color name="warning_stroke_color">@color/azul_principal</color>
+    <color name="error_stroke_color">@color/azul_oscuro</color>
+    <color name="custom_float_bg">@color/azul_oscuro</color>
+    <color name="title_color">@color/texto_principal</color>
+    <color name="text_color">@color/texto_secundario</color>
 </resources>

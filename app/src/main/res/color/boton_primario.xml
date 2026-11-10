@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Botón principal: azul principal; azul oscuro al presionar -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:color="@color/deshabilitado" android:state_enabled="false" />
-    <item android:color="@color/marca_azul" />
+    <item android:color="@color/azul_oscuro" android:state_pressed="true" />
+    <item android:color="@color/azul_principal" />
 </selector>

@@ -24,4 +24,7 @@ object Constantes {
 
     const val EXTRA_EMAIL = "extra_email"
     const val EXTRA_ID_USUARIO = "extra_id_usuario"
+
+    /** Registro abierto desde una sesión iniciada (Gestión de usuarios), no desde el Login. */
+    const val EXTRA_DESDE_SESION = "extra_desde_sesion"
 }

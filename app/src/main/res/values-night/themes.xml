@@ -1,13 +1,5 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Se mantiene el mismo tema claro en modo noche para respetar el diseño de la pauta
-         (los colores de los layouts están pensados para fondo blanco). -->
-    <style name="Base.Theme.AppIot" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/marca_azul</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/marca_azul_oscuro</item>
-        <item name="colorAccent">@color/marca_cian</item>
-        <item name="android:colorBackground">@color/fondo_pantalla</item>
-        <item name="android:windowBackground">@color/fondo_pantalla</item>
-        <item name="android:windowAnimationStyle">@style/Animacion.AppIoT</item>
-    </style>
+<resources>
+    <!-- Se mantiene el mismo tema claro en modo noche para respetar el diseño de la pauta.
+         Hereda la paleta "Azul tecnológico" definida en values/themes.xml (sin repetir colores). -->
+    <style name="Base.Theme.AppIot" parent="Paleta.AppIot" />
 </resources>

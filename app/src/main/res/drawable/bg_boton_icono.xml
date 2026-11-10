@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Botón circular de acción (GitHub / correo) -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
-    android:color="#4016C5D5">
+    android:color="@color/azul_principal_20">
     <item>
         <shape android:shape="oval">
             <solid android:color="@color/marca_azul_oscuro" />

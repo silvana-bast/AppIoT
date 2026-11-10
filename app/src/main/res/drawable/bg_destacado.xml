@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Panel destacado (fecha/hora en Sensores): azul principal con esquinas redondeadas -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/azul_principal" />
+    <corners android:radius="14dp" />
+</shape>

@@ -1,6 +1,7 @@
 package com.aplicacion.appiot.data
 
 import android.content.Context
+import com.aplicacion.appiot.util.Validador
 import androidx.core.content.edit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -31,17 +32,25 @@ class UsuarioRepository(context: Context) {
     fun existeEmail(email: String, excluirId: Long? = null): Boolean =
         listar().any { it.email.equals(email.trim(), ignoreCase = true) && it.id != excluirId }
 
-    suspend fun registrar(nombres: String, apellidos: String, email: String, clave: String): Usuario =
-        withContext(Dispatchers.Default) { registrarSync(nombres, apellidos, email, clave) }
+    fun existeRut(rut: String, excluirId: Long? = null): Boolean {
+        val buscado = Validador.normalizarRut(rut)
+        return listar().any {
+            it.rut.isNotEmpty() && Validador.normalizarRut(it.rut) == buscado && it.id != excluirId
+        }
+    }
+
+    suspend fun registrar(nombres: String, apellidos: String, rut: String, email: String, clave: String): Usuario =
+        withContext(Dispatchers.Default) { registrarSync(nombres, apellidos, rut, email, clave) }
 
     @Synchronized
-    private fun registrarSync(nombres: String, apellidos: String, email: String, clave: String): Usuario {
+    private fun registrarSync(nombres: String, apellidos: String, rut: String, email: String, clave: String): Usuario {
         val sal = HashClave.generarSal()
         val nuevo = Usuario(
             id = prefs.getLong(CLAVE_SIGUIENTE_ID, 1L),
-            nombres = nombres.trim(),
-            apellidos = apellidos.trim(),
-            email = email.trim().lowercase(),
+            nombres = Validador.formatearNombre(nombres),
+            apellidos = Validador.formatearNombre(apellidos),
+            rut = Validador.normalizarRut(rut),
+            email = Validador.normalizarEmail(email),
             hashClave = HashClave.hash(clave, sal),
             sal = sal
         )
@@ -49,14 +58,15 @@ class UsuarioRepository(context: Context) {
         return nuevo
     }
 
-    fun actualizarDatos(id: Long, nombres: String, apellidos: String, email: String): Boolean {
+    fun actualizarDatos(id: Long, nombres: String, apellidos: String, rut: String, email: String): Boolean {
         val lista = listar()
         if (lista.none { it.id == id }) return false
         guardar(lista.map {
             if (it.id == id) it.copy(
-                nombres = nombres.trim(),
-                apellidos = apellidos.trim(),
-                email = email.trim().lowercase()
+                nombres = Validador.formatearNombre(nombres),
+                apellidos = Validador.formatearNombre(apellidos),
+                rut = Validador.normalizarRut(rut),
+                email = Validador.normalizarEmail(email)
             ) else it
         })
         return true
@@ -96,12 +106,13 @@ class UsuarioRepository(context: Context) {
 
     private fun Usuario.aJson() = JSONObject()
         .put("id", id).put("nombres", nombres).put("apellidos", apellidos)
-        .put("email", email).put("hash", hashClave).put("sal", sal)
+        .put("rut", rut).put("email", email).put("hash", hashClave).put("sal", sal)
 
     private fun JSONObject.aUsuario() = Usuario(
         id = getLong("id"),
         nombres = getString("nombres"),
         apellidos = getString("apellidos"),
+        rut = optString("rut", ""), // usuarios guardados antes de agregar el RUT
         email = getString("email"),
         hashClave = getString("hash"),
         sal = getString("sal")

@@ -12,6 +12,17 @@
 
         <ImageView style="@style/AppIoT.Logo" />
 
+        <!-- Saludo personalizado: solo visible tras un inicio de sesión correcto -->
+        <TextView
+            android:id="@+id/tvBienvenida"
+            style="@style/AppIoT.Titulo"
+            android:layout_marginBottom="0dp"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:text="¡Bienvenido/a, Silvana Bastida!"
+            tools:visibility="visible" />
+
         <TextView
             android:id="@+id/tvFechaHora"
             style="@style/AppIoT.Titulo"

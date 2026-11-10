@@ -2,6 +2,6 @@
 <!-- Panel contenedor (lista de usuarios) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <solid android:color="@color/white" />
-    <stroke android:width="1dp" android:color="@color/borde_campo" />
+    <stroke android:width="1dp" android:color="@color/borde_tarjeta" />
     <corners android:radius="14dp" />
 </shape>

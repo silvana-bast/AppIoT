@@ -58,7 +58,7 @@ object Alertas {
             showCancelButton(true)
             setCancelClickListener { it.dismissWithAnimation() }
             show()
-            // Acción destructiva en azul marino (relleno) y cancelar en azul hielo, para distinguirlas.
+            // Acción destructiva en azul oscuro (relleno) y cancelar en azul claro, para distinguirlas.
             // Se aplica tras show(): el tema Material pinta los botones con colorPrimary e ignora
             // setConfirmButtonBackgroundColor/setCancelButtonBackgroundColor de la librería.
             pintarBoton(getButton(SweetAlertDialog.BUTTON_CONFIRM), activity, R.color.peligro, R.color.white)

@@ -30,7 +30,8 @@
         <item name="android:layout_marginBottom">8dp</item>
         <item name="android:gravity">center</item>
         <item name="android:textSize">16sp</item>
-        <item name="android:textColor">@color/texto_principal</item>
+        <!-- Encabezados en azul principal -->
+        <item name="android:textColor">@color/azul_principal</item>
         <item name="android:accessibilityHeading" tools:targetApi="28">true</item>
     </style>
 
@@ -61,8 +62,13 @@
         <item name="backgroundTint">@color/boton_primario</item>
     </style>
 
+    <!-- Botón secundario: fondo blanco, borde y texto en azul principal (azul oscuro al presionar) -->
     <style name="AppIoT.Boton.Secundario">
         <item name="backgroundTint">@color/boton_secundario</item>
+        <item name="android:textColor">@color/boton_primario</item>
+        <item name="strokeColor">@color/boton_primario</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="rippleColor">@color/azul_principal_20</item>
     </style>
 
     <style name="AppIoT.Boton.Exito">

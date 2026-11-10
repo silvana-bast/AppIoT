@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Termómetro de temperatura ALTA: mercurio rojo y sol -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="96dp" android:height="96dp" android:viewportWidth="48" android:viewportHeight="48">
-    <path android:fillColor="#FFFFFF" android:strokeColor="#172B4D" android:strokeWidth="1.6" android:pathData="M20,10a4,4 0,0 1,8 0v19.5a8,8 0,1 1,-8 0z"/><path android:fillColor="#00000000" android:strokeColor="#172B4D" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M32,12h4M32,16h3M32,20h4M32,24h3"/>
-    <path android:fillColor="#16C5D5" android:pathData="M22.5,12h3v19h-3z"/>
-    <path android:fillColor="#16C5D5" android:pathData="M24,36m-5.5,0a5.5,5.5 0,1 0,11 0a5.5,5.5 0,1 0,-11 0"/>
-    <path android:fillColor="#FFC107" android:strokeColor="#172B4D" android:strokeWidth="1" android:pathData="M10,12m-3.5,0a3.5,3.5 0,1 0,7 0a3.5,3.5 0,1 0,-7 0"/>
-    <path android:fillColor="#00000000" android:strokeColor="#16C5D5" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M10,4.5v2M10,17.5v2M2.5,12h2M15.5,12h2M4.7,6.7l1.4,1.4M13.9,15.9l1.4,1.4M4.7,17.3l1.4,-1.4M13.9,8.1l1.4,-1.4"/>
+    <path android:fillColor="@color/white" android:strokeColor="@color/azul_oscuro" android:strokeWidth="1.6" android:pathData="M20,10a4,4 0,0 1,8 0v19.5a8,8 0,1 1,-8 0z"/><path android:fillColor="@android:color/transparent" android:strokeColor="@color/azul_oscuro" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M32,12h4M32,16h3M32,20h4M32,24h3"/>
+    <path android:fillColor="@color/azul_secundario" android:pathData="M22.5,12h3v19h-3z"/>
+    <path android:fillColor="@color/azul_secundario" android:pathData="M24,36m-5.5,0a5.5,5.5 0,1 0,11 0a5.5,5.5 0,1 0,-11 0"/>
+    <path android:fillColor="@color/ilustracion_luz" android:strokeColor="@color/azul_oscuro" android:strokeWidth="1" android:pathData="M10,12m-3.5,0a3.5,3.5 0,1 0,7 0a3.5,3.5 0,1 0,-7 0"/>
+    <path android:fillColor="@android:color/transparent" android:strokeColor="@color/azul_secundario" android:strokeWidth="1.4" android:strokeLineCap="round" android:pathData="M10,4.5v2M10,17.5v2M2.5,12h2M15.5,12h2M4.7,6.7l1.4,1.4M13.9,15.9l1.4,1.4M4.7,17.3l1.4,-1.4M13.9,8.1l1.4,-1.4"/>
 </vector>

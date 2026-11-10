@@ -28,7 +28,7 @@
             android:textColor="@color/texto_secundario"
             android:textSize="14sp" />
 
-        <!-- Acento turquesa bajo el título -->
+        <!-- Acento azul secundario bajo el título -->
         <View
             android:layout_width="48dp"
             android:layout_height="3dp"

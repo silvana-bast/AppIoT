@@ -87,7 +87,11 @@ class LoginActivity : AppCompatActivity() {
                     getString(R.string.titulo_exito),
                     getString(R.string.login_exito, usuario.nombres)
                 ) {
-                    startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+                    // Solo se llega aquí con credenciales válidas: el menú saluda por su nombre.
+                    startActivity(
+                        Intent(this@LoginActivity, MainActivity::class.java)
+                            .putExtra(Constantes.EXTRA_ID_USUARIO, usuario.id)
+                    )
                     finish()
                 }
             }

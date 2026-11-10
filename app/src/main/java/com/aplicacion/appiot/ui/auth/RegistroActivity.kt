@@ -9,6 +9,7 @@ import com.aplicacion.appiot.R
 import com.aplicacion.appiot.data.UsuarioRepository
 import com.aplicacion.appiot.databinding.ActivityRegistroBinding
 import com.aplicacion.appiot.util.Alertas
+import com.aplicacion.appiot.util.Constantes
 import com.aplicacion.appiot.util.ValidacionFormulario
 import com.aplicacion.appiot.util.aplicarInsets
 import com.aplicacion.appiot.util.enfocarError
@@ -18,14 +19,18 @@ import kotlinx.coroutines.launch
 
 /**
  * 5.- REGISTRAR USUARIO (desde Login) y 8.- REGISTRO DE USUARIO (desde Gestión de usuarios).
- * Es la misma pantalla para no duplicar Activities. Valida vacíos, solo letras en nombres,
- * formato y unicidad del email, contraseña robusta y confirmación idéntica. Tras registrar,
- * persiste y redirige al Login sin iniciar sesión automáticamente.
+ * Es la misma pantalla para no duplicar Activities, pero con dos flujos de navegación:
+ * - Registro público (desde Login): tras registrar redirige al Login sin iniciar sesión.
+ * - Desde una sesión iniciada ([Constantes.EXTRA_DESDE_SESION]): confirma y vuelve a la
+ *   pantalla anterior, manteniendo la sesión activa (no pasa por el Login).
+ * Normaliza nombres/apellidos/email y valida vacíos, solo letras en nombres, formato/dígito verificador y unicidad
+ * del RUT, formato y unicidad del email, contraseña robusta y confirmación idéntica.
  */
 class RegistroActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityRegistroBinding
     private lateinit var repositorio: UsuarioRepository
+    private val desdeSesion: Boolean get() = intent.getBooleanExtra(Constantes.EXTRA_DESDE_SESION, false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -41,16 +46,20 @@ class RegistroActivity : AppCompatActivity() {
     private fun registrar() {
         ocultarTeclado()
         with(binding) {
+            ValidacionFormulario.normalizarDatosPersonales(etNombres, etApellidos, etRut, etEmail)
             val valido = ValidacionFormulario.obligatorios(
                 this@RegistroActivity,
                 etNombres to getString(R.string.campo_nombres),
                 etApellidos to getString(R.string.campo_apellidos),
+                etRut to getString(R.string.campo_rut),
                 etEmail to getString(R.string.campo_email),
                 etClave to getString(R.string.campo_clave),
                 etRepetirClave to getString(R.string.campo_repetir_clave)
             ) &&
                 ValidacionFormulario.soloLetras(this@RegistroActivity, etNombres, getString(R.string.campo_nombres)) &&
                 ValidacionFormulario.soloLetras(this@RegistroActivity, etApellidos, getString(R.string.campo_apellidos)) &&
+                ValidacionFormulario.rut(this@RegistroActivity, etRut) &&
+                rutDisponible() &&
                 ValidacionFormulario.email(this@RegistroActivity, etEmail) &&
                 emailDisponible() &&
                 ValidacionFormulario.claveRobusta(this@RegistroActivity, etClave) &&
@@ -60,15 +69,30 @@ class RegistroActivity : AppCompatActivity() {
             btnRegistrar.isEnabled = false
             lifecycleScope.launch {
                 repositorio.registrar(
-                    etNombres.texto, etApellidos.texto, etEmail.texto, etClave.text.toString()
+                    etNombres.texto, etApellidos.texto, etRut.texto, etEmail.texto, etClave.text.toString()
                 )
-                Alertas.exito(
-                    this@RegistroActivity,
-                    getString(R.string.titulo_exito),
-                    getString(R.string.registro_exito)
-                ) { irALogin() }
+                if (desdeSesion) {
+                    Alertas.exito(
+                        this@RegistroActivity,
+                        getString(R.string.titulo_exito),
+                        getString(R.string.registro_exito_sesion)
+                    ) { finish() }
+                } else {
+                    Alertas.exito(
+                        this@RegistroActivity,
+                        getString(R.string.titulo_exito),
+                        getString(R.string.registro_exito)
+                    ) { irALogin() }
+                }
             }
         }
+    }
+
+    private fun rutDisponible(): Boolean {
+        if (!repositorio.existeRut(binding.etRut.texto)) return true
+        val msg = getString(R.string.msg_rut_duplicado)
+        Alertas.error(this, getString(R.string.titulo_error), msg) { binding.etRut.enfocarError(msg) }
+        return false
     }
 
     private fun emailDisponible(): Boolean {

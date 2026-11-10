@@ -75,4 +75,45 @@ class ValidadorTest {
         assertEquals(29.55, l.temperatura!!, 0.001)
         assertEquals(32.02, l.humedad!!, 0.001)
     }
+
+    @Test
+    fun nombres_con_formato_de_nombre_propio() {
+        assertEquals("Juan Pablo", Validador.formatearNombre("  juan   PABLO "))
+        assertEquals("María de los Ángeles", Validador.formatearNombre("MARÍA DE LOS ÁNGELES"))
+        assertEquals("Del Río", Validador.formatearNombre("del río"))
+        assertEquals("Ñuñoa", Validador.formatearNombre("ñuñoa"))
+        assertEquals("", Validador.formatearNombre("   "))
+        // El texto formateado sigue pasando la validación de solo letras
+        assertTrue(Validador.esSoloLetras(Validador.formatearNombre("  ana   maría ")))
+    }
+
+    @Test
+    fun email_se_normaliza_a_minusculas_sin_espacios() {
+        assertEquals("ana.perez@inacap.cl", Validador.normalizarEmail("  Ana.Perez@INACAP.cl "))
+    }
+
+    @Test
+    fun limpiar_espacios_deja_uno_solo_entre_palabras() {
+        assertEquals("a b c", Validador.limpiarEspacios("  a   b	c  "))
+    }
+
+    @Test
+    fun rut_se_normaliza_con_puntos_guion_y_k_mayuscula() {
+        assertEquals("12.345.678-5", Validador.normalizarRut("123456785"))
+        assertEquals("12.345.678-5", Validador.normalizarRut(" 12.345.678-5 "))
+        assertEquals("10.000.013-K", Validador.normalizarRut("10000013-k"))
+        assertEquals("1.234.567-4", Validador.normalizarRut("1234567 4"))
+    }
+
+    @Test
+    fun rut_valida_digito_verificador() {
+        assertTrue(Validador.esRutValido("11.111.111-1"))
+        assertTrue(Validador.esRutValido("12345678-5"))
+        assertTrue(Validador.esRutValido("10.000.013-k")) // K minuscula tambien es valida
+        assertTrue(Validador.esRutValido("10.000.004-0"))
+        assertFalse(Validador.esRutValido("12.345.678-9")) // digito incorrecto
+        assertFalse(Validador.esRutValido("123-4"))        // muy corto
+        assertFalse(Validador.esRutValido("12.345.67A-5")) // letras en el cuerpo
+        assertFalse(Validador.esRutValido(""))
+    }
 }

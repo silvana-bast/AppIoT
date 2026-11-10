@@ -8,7 +8,16 @@ import android.widget.EditText
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.aplicacion.appiot.R
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 /** Aplica los márgenes de las barras del sistema y del teclado (edge-to-edge). */
 fun View.aplicarInsets() {
@@ -19,11 +28,31 @@ fun View.aplicarInsets() {
     }
 }
 
+/** Fecha y hora con el formato de la app: "dd-MM-yyyy, HH:mm:ss". */
+fun formatearFechaHora(fecha: Date = Date()): String =
+    SimpleDateFormat("dd-MM-yyyy, HH:mm:ss", Locale.getDefault()).format(fecha)
+
+/**
+ * Reloj en vivo (menú y sensores): ejecuta [alTick] al comienzo de cada segundo mientras la
+ * pantalla está visible. Corre en su propia corrutina, así que no depende de otras tareas
+ * (como la consulta a la API) y no se detiene mientras estas se ejecutan.
+ */
+fun LifecycleOwner.iniciarReloj(alTick: (String) -> Unit) {
+    lifecycleScope.launch {
+        repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (true) {
+                alTick(formatearFechaHora())
+                delay(1_000L - System.currentTimeMillis() % 1_000L)
+            }
+        }
+    }
+}
+
 val EditText.texto: String get() = text?.toString()?.trim().orEmpty()
 
 /** Lleva el foco al campo con error, lo marca y abre el teclado. */
 fun EditText.enfocarError(mensaje: String? = null) {
-    // Ícono de error con la paleta de la app (turquesa/azul marino) en lugar del rojo por defecto.
+    // Ícono de error con la paleta de la app (azul secundario/azul oscuro) en lugar del rojo por defecto.
     val icono = ContextCompat.getDrawable(context, R.drawable.ic_error_campo)
         ?.apply { setBounds(0, 0, intrinsicWidth, intrinsicHeight) }
     if (mensaje != null && icono != null) setError(mensaje, icono) else error = mensaje
