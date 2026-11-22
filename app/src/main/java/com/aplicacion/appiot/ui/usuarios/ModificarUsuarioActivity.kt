@@ -3,6 +3,7 @@ package com.aplicacion.appiot.ui.usuarios
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.aplicacion.appiot.R
 import com.aplicacion.appiot.data.Usuario
 import com.aplicacion.appiot.data.UsuarioRepository
@@ -12,13 +13,16 @@ import com.aplicacion.appiot.util.Constantes
 import com.aplicacion.appiot.util.ValidacionFormulario
 import com.aplicacion.appiot.util.Validador
 import com.aplicacion.appiot.util.aplicarInsets
-import com.aplicacion.appiot.util.enfocarError
 import com.aplicacion.appiot.util.ocultarTeclado
 import com.aplicacion.appiot.util.texto
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 /**
  * 10.- MODIFICAR Y ELIMINAR: edita Nombres, Apellidos, RUT y Email con acciones Guardar (Modificar)
- * y Eliminar. Valida obligatorios, solo letras/espacios en nombres y formato/unicidad del email.
+ * y Eliminar, sobre MySQL (AWS) mediante las API actualizar.php y eliminar.php.
+ * Valida obligatorios, solo letras/espacios en nombres y formato del email; el servidor comprueba
+ * que el correo y el RUT no pertenezcan a otro usuario e informa el motivo.
  * Si no hubo cambios respecto de los datos guardados, advierte y no actualiza nada.
  * Éxito, error y confirmación de eliminación se muestran con SweetAlert.
  */
@@ -36,13 +40,24 @@ class ModificarUsuarioActivity : AppCompatActivity() {
         binding.root.aplicarInsets()
         repositorio = UsuarioRepository(this)
 
+        // Los datos llegan desde la lista (AWS); los id del servidor no coinciden con los del teléfono.
         val id = intent.getLongExtra(Constantes.EXTRA_ID_USUARIO, -1L)
-        val encontrado = repositorio.buscarPorId(id)
-        if (encontrado == null) {
+        val nombres = intent.getStringExtra(Constantes.EXTRA_NOMBRES)
+        val apellidos = intent.getStringExtra(Constantes.EXTRA_APELLIDOS)
+        val email = intent.getStringExtra(Constantes.EXTRA_EMAIL)
+        if (id <= 0 || nombres == null || apellidos == null || email == null) {
             Alertas.error(this, getString(R.string.titulo_error), getString(R.string.usuario_no_encontrado)) { finish() }
             return
         }
-        usuario = encontrado
+        usuario = Usuario(
+            id = id,
+            nombres = nombres,
+            apellidos = apellidos,
+            rut = intent.getStringExtra(Constantes.EXTRA_RUT).orEmpty(),
+            email = email,
+            hashClave = "",
+            sal = ""
+        )
         if (savedInstanceState == null) {
             binding.etNombres.setText(usuario.nombres)
             binding.etApellidos.setText(usuario.apellidos)
@@ -68,9 +83,7 @@ class ModificarUsuarioActivity : AppCompatActivity() {
                 ValidacionFormulario.soloLetras(this@ModificarUsuarioActivity, etNombres, getString(R.string.campo_nombres)) &&
                 ValidacionFormulario.soloLetras(this@ModificarUsuarioActivity, etApellidos, getString(R.string.campo_apellidos)) &&
                 ValidacionFormulario.rut(this@ModificarUsuarioActivity, etRut) &&
-                rutDisponible() &&
-                ValidacionFormulario.email(this@ModificarUsuarioActivity, etEmail) &&
-                emailDisponible()
+                ValidacionFormulario.email(this@ModificarUsuarioActivity, etEmail)
             if (!valido) return
 
             // Sin modificaciones: se advierte y NO se ejecuta ninguna actualización.
@@ -83,12 +96,15 @@ class ModificarUsuarioActivity : AppCompatActivity() {
                 return
             }
 
-            val ok = repositorio.actualizarDatos(usuario.id, etNombres.texto, etApellidos.texto, etRut.texto, etEmail.texto)
-            if (!ok) {
-                Alertas.error(this@ModificarUsuarioActivity, getString(R.string.titulo_error), getString(R.string.usuario_no_encontrado)) { finish() }
-                return
+            val nombres = etNombres.texto
+            val apellidos = etApellidos.texto
+            val rut = etRut.texto
+            val email = etEmail.texto
+            ejecutar(getString(R.string.progreso_guardando), {
+                repositorio.actualizarRemoto(usuario.id, nombres, apellidos, rut, email)
+            }) {
+                Alertas.exito(this@ModificarUsuarioActivity, getString(R.string.titulo_exito), getString(R.string.modificar_exito)) { finish() }
             }
-            Alertas.exito(this@ModificarUsuarioActivity, getString(R.string.titulo_exito), getString(R.string.modificar_exito)) { finish() }
         }
     }
 
@@ -100,20 +116,6 @@ class ModificarUsuarioActivity : AppCompatActivity() {
             etEmail.texto != Validador.normalizarEmail(usuario.email)
     }
 
-    private fun rutDisponible(): Boolean {
-        if (!repositorio.existeRut(binding.etRut.texto, excluirId = usuario.id)) return true
-        val msg = getString(R.string.msg_rut_duplicado)
-        Alertas.error(this, getString(R.string.titulo_error), msg) { binding.etRut.enfocarError(msg) }
-        return false
-    }
-
-    private fun emailDisponible(): Boolean {
-        if (!repositorio.existeEmail(binding.etEmail.texto, excluirId = usuario.id)) return true
-        val msg = getString(R.string.msg_email_duplicado)
-        Alertas.error(this, getString(R.string.titulo_error), msg) { binding.etEmail.enfocarError(msg) }
-        return false
-    }
-
     private fun confirmarEliminacion() {
         Alertas.confirmar(
             this,
@@ -121,10 +123,32 @@ class ModificarUsuarioActivity : AppCompatActivity() {
             getString(R.string.eliminar_confirmar_msg, usuario.nombreCompleto),
             getString(R.string.eliminar_si)
         ) {
-            if (repositorio.eliminar(usuario.id)) {
+            ejecutar(getString(R.string.progreso_eliminando), { repositorio.eliminarRemoto(usuario.id) }) {
                 Alertas.exito(this, getString(R.string.titulo_exito), getString(R.string.eliminar_exito)) { finish() }
-            } else {
-                Alertas.error(this, getString(R.string.titulo_error), getString(R.string.usuario_no_encontrado)) { finish() }
+            }
+        }
+    }
+
+    /**
+     * Ejecuta una operación contra el servidor bloqueando los botones y mostrando un progreso.
+     * Si falla, informa el motivo que devolvió la API (por ejemplo, correo ya registrado).
+     */
+    private fun ejecutar(mensaje: String, operacion: suspend () -> Unit, alTerminar: () -> Unit) {
+        binding.btnModificar.isEnabled = false
+        binding.btnEliminar.isEnabled = false
+        val progreso = Alertas.progreso(this, mensaje)
+        lifecycleScope.launch {
+            try {
+                operacion()
+                progreso?.dismissWithAnimation()
+                alTerminar()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                progreso?.dismissWithAnimation()
+                binding.btnModificar.isEnabled = true
+                binding.btnEliminar.isEnabled = true
+                Alertas.error(this@ModificarUsuarioActivity, getString(R.string.titulo_error), e.message)
             }
         }
     }

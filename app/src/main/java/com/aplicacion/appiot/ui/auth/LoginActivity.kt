@@ -16,7 +16,7 @@ import com.aplicacion.appiot.util.ValidacionFormulario
 import com.aplicacion.appiot.util.aplicarInsets
 import com.aplicacion.appiot.util.ocultarTeclado
 import com.aplicacion.appiot.util.texto
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /**
@@ -66,12 +66,21 @@ class LoginActivity : AppCompatActivity() {
         val email = etUsuario.texto
         val clave = etClave.text.toString()
 
-        // Envío simulado: el botón queda bloqueado mientras se "valida" en el servidor.
+        // Se valida contra MySQL (AWS): el botón queda bloqueado mientras responde el servidor.
         binding.btnIngresar.isEnabled = false
         val progreso = Alertas.progreso(this, getString(R.string.login_validando))
         lifecycleScope.launch {
-            delay(Constantes.DEMORA_LOGIN_MS)
-            val usuario = repositorio.autenticar(email, clave)
+            val usuario = try {
+                repositorio.autenticar(email, clave)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Sin conexión o error del servidor: no son credenciales incorrectas.
+                progreso?.dismissWithAnimation()
+                binding.btnIngresar.isEnabled = true
+                Alertas.error(this@LoginActivity, getString(R.string.titulo_error), e.message)
+                return@launch
+            }
             progreso?.dismissWithAnimation()
             binding.btnIngresar.isEnabled = true
             if (usuario == null) {
@@ -91,6 +100,8 @@ class LoginActivity : AppCompatActivity() {
                     startActivity(
                         Intent(this@LoginActivity, MainActivity::class.java)
                             .putExtra(Constantes.EXTRA_ID_USUARIO, usuario.id)
+                            .putExtra(Constantes.EXTRA_NOMBRES, usuario.nombres)
+                            .putExtra(Constantes.EXTRA_APELLIDOS, usuario.apellidos)
                     )
                     finish()
                 }

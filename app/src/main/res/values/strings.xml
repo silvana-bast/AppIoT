@@ -109,6 +109,10 @@
     <string name="eliminar_si">Sí, eliminar</string>
     <string name="eliminar_exito">El usuario fue eliminado.</string>
     <string name="usuario_no_encontrado">El usuario ya no existe.</string>
+    <string name="listar_cargando">Cargando usuarios desde el servidor…</string>
+    <string name="listar_error_carga">No se pudo cargar la lista de usuarios.</string>
+    <string name="progreso_guardando">Guardando cambios…</string>
+    <string name="progreso_eliminando">Eliminando usuario…</string>
 
     <!-- 11. Sensores -->
     <string name="sensores_titulo">DATOS SENSORES</string>

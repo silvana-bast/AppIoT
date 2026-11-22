@@ -6,7 +6,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import com.aplicacion.appiot.R
-import com.aplicacion.appiot.data.UsuarioRepository
 import com.aplicacion.appiot.databinding.ActivityMainBinding
 import com.aplicacion.appiot.ui.desarrollador.DesarrolladorActivity
 import com.aplicacion.appiot.ui.sensores.SensoresActivity
@@ -44,13 +43,15 @@ class MainActivity : AppCompatActivity() {
         iniciarReloj { binding.tvFechaHora.text = getString(R.string.menu_fecha_hora, it) }
     }
 
-    /** Saludo con el nombre real del usuario autenticado (llega desde el Login). */
+    /** Saludo con el nombre real del usuario autenticado (llega desde el Login, que lo obtiene de AWS). */
     private fun mostrarBienvenida() {
-        val id = intent.getLongExtra(Constantes.EXTRA_ID_USUARIO, -1L)
-        val usuario = if (id > 0) UsuarioRepository(this).buscarPorId(id) else null
-        binding.tvBienvenida.isVisible = usuario != null
-        if (usuario != null) {
-            binding.tvBienvenida.text = getString(R.string.menu_bienvenida, usuario.nombreCompleto.trim())
+        val nombre = listOfNotNull(
+            intent.getStringExtra(Constantes.EXTRA_NOMBRES),
+            intent.getStringExtra(Constantes.EXTRA_APELLIDOS)
+        ).joinToString(" ").trim()
+        binding.tvBienvenida.isVisible = nombre.isNotEmpty()
+        if (nombre.isNotEmpty()) {
+            binding.tvBienvenida.text = getString(R.string.menu_bienvenida, nombre)
         }
     }
 

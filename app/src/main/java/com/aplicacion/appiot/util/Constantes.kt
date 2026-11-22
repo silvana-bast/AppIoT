@@ -25,6 +25,11 @@ object Constantes {
     const val EXTRA_EMAIL = "extra_email"
     const val EXTRA_ID_USUARIO = "extra_id_usuario"
 
+    /** Datos del usuario elegido en la lista (vienen de AWS) para abrir Modificar sin buscarlo en el teléfono. */
+    const val EXTRA_NOMBRES = "extra_nombres"
+    const val EXTRA_APELLIDOS = "extra_apellidos"
+    const val EXTRA_RUT = "extra_rut"
+
     /** Registro abierto desde una sesión iniciada (Gestión de usuarios), no desde el Login. */
     const val EXTRA_DESDE_SESION = "extra_desde_sesion"
 }

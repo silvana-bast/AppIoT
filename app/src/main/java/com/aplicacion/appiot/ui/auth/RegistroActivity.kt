@@ -15,6 +15,7 @@ import com.aplicacion.appiot.util.aplicarInsets
 import com.aplicacion.appiot.util.enfocarError
 import com.aplicacion.appiot.util.ocultarTeclado
 import com.aplicacion.appiot.util.texto
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /**
@@ -68,9 +69,17 @@ class RegistroActivity : AppCompatActivity() {
 
             btnRegistrar.isEnabled = false
             lifecycleScope.launch {
-                repositorio.registrar(
-                    etNombres.texto, etApellidos.texto, etRut.texto, etEmail.texto, etClave.text.toString()
-                )
+                try {
+                    repositorio.registrar(
+                        etNombres.texto, etApellidos.texto, etRut.texto, etEmail.texto, etClave.text.toString()
+                    )
+                } catch (e: CancellationException) {
+                    throw e // La pantalla se cerró: no es un error de registro.
+                } catch (e: Exception) {
+                    btnRegistrar.isEnabled = true
+                    Alertas.error(this@RegistroActivity, getString(R.string.titulo_error), e.message)
+                    return@launch
+                }
                 if (desdeSesion) {
                     Alertas.exito(
                         this@RegistroActivity,
