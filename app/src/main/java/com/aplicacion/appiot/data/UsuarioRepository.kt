@@ -80,6 +80,29 @@ class UsuarioRepository(context: Context) {
         if (e.codigo == 401) null else throw e
     }
 
+    /**
+     * Recuperación (paso 1): el servidor genera un código aleatorio, lo envía por correo con
+     * PHPMailer y bloquea la cuenta. Devuelve la vigencia del código en segundos.
+     */
+    suspend fun solicitarCodigo(email: String): Int =
+        solicitar(Request.Method.POST, "solicitar_codigo.php", JSONObject().put("email", email))
+            .optInt("vigencia", 60)
+
+    /** Recuperación (paso 2): valida el código y devuelve un permiso temporal para cambiar la clave. */
+    suspend fun verificarCodigo(email: String, codigo: String): String =
+        solicitar(
+            Request.Method.POST, "verificar_codigo.php",
+            JSONObject().put("email", email).put("codigo", codigo)
+        ).getString("token")
+
+    /** Recuperación (paso 3): guarda la nueva contraseña en MySQL y reactiva la cuenta. */
+    suspend fun cambiarClaveRemota(email: String, token: String, nuevaClave: String) {
+        solicitar(
+            Request.Method.POST, "cambiar_clave.php",
+            JSONObject().put("email", email).put("token", token).put("clave", nuevaClave)
+        )
+    }
+
     private fun JSONObject.aUsuarioRemoto() = Usuario(
         id = getLong("id"),
         nombres = getString("nombres"),

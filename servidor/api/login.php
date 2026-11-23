@@ -24,11 +24,17 @@ if ($email === '' || $clave === '' || strlen($clave) > 1024) {
 
 try {
     $consulta = $conexion->prepare(
-        'SELECT id, nombres, apellidos, rut, email, password_hash, sal FROM usuarios WHERE LOWER(email) = ?'
+        'SELECT id, nombres, apellidos, rut, email, password_hash, sal, bloqueado FROM usuarios WHERE LOWER(email) = ?'
     );
     $consulta->bind_param('s', $email);
     $consulta->execute();
     $usuario = $consulta->get_result()->fetch_assoc();
+
+    // Cuenta bloqueada mientras hay una recuperacion de contrasena en curso: se avisa sin importar
+    // la contrasena (durante la recuperacion lo normal es no recordarla).
+    if ($usuario && (int)$usuario['bloqueado'] === 1) {
+        responder(403, ['error' => 'Cuenta bloqueada temporalmente por recuperacion de contrasena. Completa la recuperacion para reactivarla.']);
+    }
 
     // Se calcula el hash aunque el correo no exista, para no revelar cuales correos estan registrados.
     $sal = $usuario ? $usuario['sal'] : str_repeat('0', 32);

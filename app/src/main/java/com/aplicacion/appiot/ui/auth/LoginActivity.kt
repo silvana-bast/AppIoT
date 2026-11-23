@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.aplicacion.appiot.R
+import com.aplicacion.appiot.data.ErrorApi
 import com.aplicacion.appiot.data.UsuarioRepository
 import com.aplicacion.appiot.databinding.ActivityLoginBinding
 import com.aplicacion.appiot.ui.menu.MainActivity
@@ -75,10 +76,15 @@ class LoginActivity : AppCompatActivity() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                // Sin conexión o error del servidor: no son credenciales incorrectas.
+                // Cuenta bloqueada (recuperación en curso), sin conexión o error del servidor.
                 progreso?.dismissWithAnimation()
                 binding.btnIngresar.isEnabled = true
-                Alertas.error(this@LoginActivity, getString(R.string.titulo_error), e.message)
+                val bloqueada = (e as? ErrorApi)?.codigo == 403
+                Alertas.error(
+                    this@LoginActivity,
+                    getString(if (bloqueada) R.string.titulo_acceso_denegado else R.string.titulo_error),
+                    e.message
+                )
                 return@launch
             }
             progreso?.dismissWithAnimation()

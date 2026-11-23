@@ -15,6 +15,7 @@ import com.aplicacion.appiot.data.SensoresApi
 import com.aplicacion.appiot.databinding.ActivitySensoresBinding
 import com.aplicacion.appiot.util.Alertas
 import com.aplicacion.appiot.util.Constantes
+import com.aplicacion.appiot.util.Linterna
 import com.aplicacion.appiot.util.aplicarInsets
 import com.aplicacion.appiot.util.formatearFechaHora
 import com.aplicacion.appiot.util.iniciarReloj
@@ -26,8 +27,8 @@ import java.text.DecimalFormat
  * 11.- DATOS DE SENSORES:
  * 1. Consume la API de sensores (Volley) y muestra humedad y temperatura.
  * 2. La imagen del termómetro cambia automáticamente entre temperatura alta y baja.
- * 3. Ampolleta: alterna imagen encendida/apagada al presionarla.
- * 4. Linterna: alterna imagen encendida/apagada al presionarla.
+ * 3. Ampolleta: alterna imagen encendida/apagada al presionarla (solo visual, no usa hardware).
+ * 4. Linterna: enciende/apaga la linterna REAL del teléfono y la imagen muestra su estado real.
  * Arriba muestra la fecha/hora en vivo (reloj independiente de la API) y la de la última consulta.
  */
 class SensoresActivity : AppCompatActivity() {
@@ -35,7 +36,7 @@ class SensoresActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySensoresBinding
     private var api: SensoresApi? = null
     private var ampolletaEncendida = false
-    private var linternaEncendida = false
+    private lateinit var linterna: Linterna
     private var errorMostrado = false
     private val formatoNumero = DecimalFormat("0.#")
 
@@ -47,7 +48,8 @@ class SensoresActivity : AppCompatActivity() {
         binding.root.aplicarInsets()
 
         ampolletaEncendida = savedInstanceState?.getBoolean(KEY_AMPOLLETA) ?: false
-        linternaEncendida = savedInstanceState?.getBoolean(KEY_LINTERNA) ?: false
+        // La linterna no se guarda: su estado real lo informa el sistema (ver onStart).
+        linterna = Linterna(this) { pintarLinterna() }
         pintarAmpolleta()
         pintarLinterna()
 
@@ -58,9 +60,16 @@ class SensoresActivity : AppCompatActivity() {
             ampolletaEncendida = !ampolletaEncendida
             pintarAmpolleta()
         }
+        // Linterna real del teléfono; la imagen cambia cuando el sistema confirma el nuevo estado.
         binding.controlLinterna.setOnClickListener {
-            linternaEncendida = !linternaEncendida
-            pintarLinterna()
+            when {
+                !linterna.disponible -> Alertas.advertencia(
+                    this, getString(R.string.linterna_titulo), getString(R.string.linterna_no_disponible)
+                )
+                !linterna.alternar() -> Alertas.error(
+                    this, getString(R.string.linterna_titulo), getString(R.string.linterna_ocupada)
+                )
+            }
         }
 
         if (BuildConfig.SENSORES_API_URL.isBlank()) {
@@ -79,15 +88,22 @@ class SensoresActivity : AppCompatActivity() {
         }
     }
 
+    override fun onStart() {
+        super.onStart()
+        linterna.escuchar()
+    }
+
     override fun onStop() {
         api?.cancelar()
+        // Al salir de la pantalla se apaga la linterna para no dejarla encendida sin control.
+        if (isFinishing) linterna.apagar()
+        linterna.dejarDeEscuchar()
         super.onStop()
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putBoolean(KEY_AMPOLLETA, ampolletaEncendida)
-        outState.putBoolean(KEY_LINTERNA, linternaEncendida)
     }
 
     private fun consultar() {
@@ -140,17 +156,18 @@ class SensoresActivity : AppCompatActivity() {
             getString(if (ampolletaEncendida) R.string.cd_ampolleta_on else R.string.cd_ampolleta_off)
     }
 
+    /** Pinta el estado REAL de la linterna del teléfono. */
     private fun pintarLinterna() {
+        val encendida = linterna.encendida
         binding.imgLinterna.setImageResource(
-            if (linternaEncendida) R.drawable.ic_linterna_on else R.drawable.ic_linterna_off
+            if (encendida) R.drawable.ic_linterna_on else R.drawable.ic_linterna_off
         )
-        binding.tvEstadoLinterna.setText(if (linternaEncendida) R.string.estado_encendida else R.string.estado_apagada)
+        binding.tvEstadoLinterna.setText(if (encendida) R.string.estado_encendida else R.string.estado_apagada)
         binding.controlLinterna.contentDescription =
-            getString(if (linternaEncendida) R.string.cd_linterna_on else R.string.cd_linterna_off)
+            getString(if (encendida) R.string.cd_linterna_on else R.string.cd_linterna_off)
     }
 
     private companion object {
         const val KEY_AMPOLLETA = "ampolleta"
-        const val KEY_LINTERNA = "linterna"
     }
 }

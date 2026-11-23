@@ -13,6 +13,7 @@ import com.aplicacion.appiot.util.Constantes
 import com.aplicacion.appiot.util.ValidacionFormulario
 import com.aplicacion.appiot.util.aplicarInsets
 import com.aplicacion.appiot.util.ocultarTeclado
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /**
@@ -23,11 +24,13 @@ class CrearContrasenaActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityCrearContrasenaBinding
     private lateinit var email: String
+    private lateinit var token: String
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Solo se llega aquí tras validar el código en RecuperarActivity.
+        // Solo se llega aquí tras validar el código en RecuperarActivity (trae el permiso del servidor).
         email = intent.getStringExtra(Constantes.EXTRA_EMAIL) ?: run { finish(); return }
+        token = intent.getStringExtra(Constantes.EXTRA_TOKEN) ?: run { finish(); return }
         enableEdgeToEdge()
         binding = ActivityCrearContrasenaBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -50,17 +53,20 @@ class CrearContrasenaActivity : AppCompatActivity() {
 
             btnCrear.isEnabled = false
             val clave = etClave.text.toString()
+            val progreso = Alertas.progreso(this@CrearContrasenaActivity, getString(R.string.progreso_guardando))
             lifecycleScope.launch {
-                val ok = UsuarioRepository(this@CrearContrasenaActivity).cambiarClave(email, clave)
-                btnCrear.isEnabled = true
-                if (!ok) {
-                    Alertas.error(
-                        this@CrearContrasenaActivity,
-                        getString(R.string.titulo_error),
-                        getString(R.string.recuperar_email_no_registrado)
-                    )
+                // Se guarda en MySQL (AWS) y el servidor reactiva la cuenta bloqueada.
+                try {
+                    UsuarioRepository(this@CrearContrasenaActivity).cambiarClaveRemota(email, token, clave)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    progreso?.dismissWithAnimation()
+                    btnCrear.isEnabled = true
+                    Alertas.error(this@CrearContrasenaActivity, getString(R.string.titulo_error), e.message)
                     return@launch
                 }
+                progreso?.dismissWithAnimation()
                 Alertas.exito(
                     this@CrearContrasenaActivity,
                     getString(R.string.titulo_exito),

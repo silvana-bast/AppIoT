@@ -59,7 +59,9 @@
     <string name="recuperar_ingrese_codigo">INGRESE CÓDIGO</string>
     <string name="recuperar_codigo_expirado">Código expirado</string>
     <string name="recuperar_codigo_enviado_titulo">Código enviado</string>
-    <string name="recuperar_codigo_enviado">Enviamos (de forma simulada) un código de 5 dígitos a %1$s. Ingrésalo antes de 60 segundos.</string>
+    <string name="recuperar_codigo_enviado">Enviamos un código de 5 dígitos a %1$s. Ingrésalo antes de 60 segundos. Tu cuenta quedará bloqueada hasta que crees una nueva contraseña.</string>
+    <string name="recuperar_enviando">Enviando código…</string>
+    <string name="recuperar_verificando">Verificando código…</string>
     <string name="recuperar_email_no_registrado">No existe una cuenta asociada a ese correo.</string>
     <string name="recuperar_codigo_incorrecto_titulo">Código incorrecto</string>
     <string name="recuperar_codigo_incorrecto">El código ingresado no es válido. Inténtalo nuevamente.</string>
@@ -133,6 +135,9 @@
     <string name="cd_ampolleta_off">Ampolleta apagada. Toca para encender</string>
     <string name="cd_linterna_on">Linterna encendida. Toca para apagar</string>
     <string name="cd_linterna_off">Linterna apagada. Toca para encender</string>
+    <string name="linterna_titulo">Linterna</string>
+    <string name="linterna_no_disponible">Este teléfono no tiene linterna (flash) en la cámara trasera.</string>
+    <string name="linterna_ocupada">No se pudo usar la linterna. Puede que otra aplicación esté usando la cámara.</string>
     <string name="estado_encendida">ENCENDIDA</string>
     <string name="estado_apagada">APAGADA</string>
 

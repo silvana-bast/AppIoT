@@ -56,3 +56,4 @@ desktop.ini
 # --- Backend PHP: el archivo con la contraseña de la base de datos nunca se sube ---
 servidor/api/conexion.php
 servidor/**/*.respaldo*
+servidor/privado/correo.php

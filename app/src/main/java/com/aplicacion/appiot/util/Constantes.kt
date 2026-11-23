@@ -23,6 +23,9 @@ object Constantes {
     const val INTERVALO_SENSORES_MS = 5_000L
 
     const val EXTRA_EMAIL = "extra_email"
+
+    /** Permiso temporal que entrega el servidor al verificar el código de recuperación. */
+    const val EXTRA_TOKEN = "extra_token"
     const val EXTRA_ID_USUARIO = "extra_id_usuario"
 
     /** Datos del usuario elegido en la lista (vienen de AWS) para abrir Modificar sin buscarlo en el teléfono. */

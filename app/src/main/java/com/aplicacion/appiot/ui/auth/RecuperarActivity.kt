@@ -10,7 +10,9 @@ import android.widget.EditText
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import com.aplicacion.appiot.R
+import com.aplicacion.appiot.data.ErrorApi
 import com.aplicacion.appiot.data.UsuarioRepository
 import com.aplicacion.appiot.databinding.ActivityRecuperarBinding
 import com.aplicacion.appiot.util.Alertas
@@ -20,11 +22,14 @@ import com.aplicacion.appiot.util.aplicarInsets
 import com.aplicacion.appiot.util.enfocarError
 import com.aplicacion.appiot.util.ocultarTeclado
 import com.aplicacion.appiot.util.texto
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 /**
- * 3.- RECUPERAR CONTRASEÑA: valida el email (vacío/formato), simula el envío de un código de
- * 5 dígitos (NO envía email) y lo compara con la constante [Constantes.CODIGO_RECUPERACION].
- * El código tiene una vigencia de 60 s; si es correcto abre "Crear contraseña" (pantalla 4).
+ * 3.- RECUPERAR CONTRASEÑA: valida el email (vacío/formato) y pide al servidor (AWS) un código
+ * aleatorio de 5 dígitos, que se envía por correo con PHPMailer; la cuenta queda bloqueada.
+ * El código tiene una vigencia de 60 s (cuenta regresiva en pantalla, con opción de reenviar);
+ * si el servidor lo valida, abre "Crear contraseña" (pantalla 4) con un permiso temporal.
  */
 class RecuperarActivity : AppCompatActivity() {
 
@@ -59,21 +64,37 @@ class RecuperarActivity : AppCompatActivity() {
             ValidacionFormulario.email(this, etEmail)
         if (!valido) return
 
-        if (repositorio.buscarPorEmail(etEmail.texto) == null) {
-            val msg = getString(R.string.recuperar_email_no_registrado)
-            Alertas.error(this, getString(R.string.titulo_error), msg) { etEmail.enfocarError(msg) }
-            return
-        }
-
-        emailVerificado = etEmail.texto
-        binding.etEmail.isEnabled = false
+        // El servidor comprueba el correo, genera un código aleatorio, lo envía con PHPMailer
+        // y bloquea la cuenta hasta que se cree una nueva contraseña.
+        val email = etEmail.texto
         binding.btnRecuperar.isEnabled = false
-        // Los 60 s comienzan cuando el usuario cierra el aviso, no mientras lo lee.
-        Alertas.exito(
-            this,
-            getString(R.string.recuperar_codigo_enviado_titulo),
-            getString(R.string.recuperar_codigo_enviado, etEmail.texto)
-        ) { mostrarSeccionCodigo() }
+        binding.etEmail.isEnabled = false
+        val progreso = Alertas.progreso(this, getString(R.string.recuperar_enviando))
+        lifecycleScope.launch {
+            try {
+                repositorio.solicitarCodigo(email)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                progreso?.dismissWithAnimation()
+                binding.btnRecuperar.isEnabled = true
+                binding.etEmail.isEnabled = true
+                val msg = e.message
+                Alertas.error(this@RecuperarActivity, getString(R.string.titulo_error), msg) {
+                    if ((e as? ErrorApi)?.codigo == 404) etEmail.enfocarError(msg)
+                }
+                return@launch
+            }
+            progreso?.dismissWithAnimation()
+            emailVerificado = email
+            // El código ya está vigente en el servidor: la cuenta regresiva parte de inmediato.
+            mostrarSeccionCodigo()
+            Alertas.exito(
+                this@RecuperarActivity,
+                getString(R.string.recuperar_codigo_enviado_titulo),
+                getString(R.string.recuperar_codigo_enviado, email)
+            )
+        }
     }
 
     private fun mostrarSeccionCodigo() {
@@ -98,14 +119,18 @@ class RecuperarActivity : AppCompatActivity() {
         }.start()
     }
 
-    private fun codigoExpirado() {
+    private fun codigoExpirado(mensaje: String? = null) {
         binding.tvTemporizador.text = getString(R.string.recuperar_codigo_expirado)
         digitos.forEach { it.isEnabled = false }
         binding.etEmail.isEnabled = true
         binding.btnRecuperar.isEnabled = true
         binding.btnRecuperar.text = getString(R.string.btn_reenviar)
         ocultarTeclado()
-        Alertas.advertencia(this, getString(R.string.recuperar_codigo_expirado), getString(R.string.recuperar_expirado_msg))
+        Alertas.advertencia(
+            this,
+            getString(R.string.recuperar_codigo_expirado),
+            mensaje ?: getString(R.string.recuperar_expirado_msg)
+        )
     }
 
     /** Avance automático entre casillas, retroceso con borrar y validación al completar 5 dígitos. */
@@ -139,24 +164,45 @@ class RecuperarActivity : AppCompatActivity() {
             return
         }
         ocultarTeclado()
-        if (codigo.toIntOrNull() == Constantes.CODIGO_RECUPERACION) {
+        val email = emailVerificado ?: return
+        // El servidor valida el código (vigencia, intentos) y entrega un permiso para crear la clave.
+        digitos.forEach { it.isEnabled = false }
+        val progreso = Alertas.progreso(this, getString(R.string.recuperar_verificando))
+        lifecycleScope.launch {
+            val token = try {
+                repositorio.verificarCodigo(email, codigo)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                progreso?.dismissWithAnimation()
+                val codigoHttp = (e as? ErrorApi)?.codigo
+                if (codigoHttp == 410 || codigoHttp == 429) {
+                    // Código vencido o demasiados intentos: hay que pedir uno nuevo.
+                    temporizador?.cancel()
+                    codigoExpirado(e.message)
+                } else {
+                    digitos.forEach { it.isEnabled = true }
+                    val titulo = if (codigoHttp == 400) R.string.recuperar_codigo_incorrecto_titulo else R.string.titulo_error
+                    Alertas.error(this@RecuperarActivity, getString(titulo), e.message) {
+                        digitos.forEach { it.text?.clear() }
+                        digitos.first().enfocarError(null)
+                    }
+                }
+                return@launch
+            }
+            progreso?.dismissWithAnimation()
             temporizador?.cancel()
-            val email = emailVerificado ?: return
-            Alertas.exito(this, getString(R.string.titulo_exito), getString(R.string.recuperar_codigo_correcto)) {
+            Alertas.exito(
+                this@RecuperarActivity,
+                getString(R.string.titulo_exito),
+                getString(R.string.recuperar_codigo_correcto)
+            ) {
                 startActivity(
-                    Intent(this, CrearContrasenaActivity::class.java)
+                    Intent(this@RecuperarActivity, CrearContrasenaActivity::class.java)
                         .putExtra(Constantes.EXTRA_EMAIL, email)
+                        .putExtra(Constantes.EXTRA_TOKEN, token)
                 )
                 finish()
-            }
-        } else {
-            Alertas.error(
-                this,
-                getString(R.string.recuperar_codigo_incorrecto_titulo),
-                getString(R.string.recuperar_codigo_incorrecto)
-            ) {
-                digitos.forEach { it.text?.clear() }
-                digitos.first().enfocarError(null)
             }
         }
     }
