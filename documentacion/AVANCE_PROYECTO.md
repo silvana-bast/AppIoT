@@ -163,7 +163,7 @@ Acentos: cubierto por la prueba unitaria `normalizar_ignora_mayusculas_y_acentos
 
 **Implementación:** `ui/desarrollador/DesarrolladorActivity.kt`, `activity_desarrollador.xml`, `item_desarrollador.xml`, avatar `ic_avatar_desarrollador`. Datos en `res/values/desarrolladores.xml` (una tarjeta por integrante; un enlace vacío no se muestra).
 **Rediseño (09-11-2026): "Nuestro equipo de desarrollo".**
-- Integrante: **Silvana Bastida** (Frontend y Backend, INACAP, silvana.bastida@inacapmail.cl, github.com/silvana-bast). **(26-11-2026)** El proyecto lo desarrolló una sola persona: se quitó la tarjeta del segundo integrante y el título pasó a "Desarrolladora de AppIoT" / "La persona detrás de AppIoT".
+- Integrante: **Silvana Bastida** (Frontend, Backend y QA, INACAP, silvana.bastida@inacapmail.cl, github.com/silvana-bast). **(26-11-2026)** El proyecto lo desarrolló una sola persona: se quitó la tarjeta del segundo integrante y el título pasó a "Desarrolladora de AppIoT" / "La persona detrás de AppIoT".
 - Cada integrante tiene una tarjeta (`bg_tarjeta_equipo`) con avatar de iniciales (azul oscuro con anillo azul secundario desde el 10-11-2026), nombre, rol en una etiqueta, institución, correo y dos botones circulares:
   - **GitHub** abre el perfil en el navegador (`ACTION_VIEW`).
   - **Correo** abre la aplicación de email con el destinatario ya cargado (`ACTION_SENDTO mailto:`).
