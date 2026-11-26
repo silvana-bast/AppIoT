@@ -293,10 +293,10 @@ com.aplicacion.appiot
 
 | # | Criterio | Implementación | Estado |
 |---|---|---|---|
-| S1 | `registrar.php` con MySQLi | Reescrito con `conexion_mysqli.php` y sentencias preparadas, mismo estilo que `actualizar.php` (valida obligatorios, solo letras, largos, email y clave). | ✅ Código listo · ⏳ subir a EC2 |
-| S2 | 409 con mensaje distinto por duplicado | "Ya existe un usuario registrado con ese correo." / "Ya existe un usuario registrado con ese RUT." (el RUT se compara sin puntos). | ✅ Código listo · ⏳ subir a EC2 |
-| S3 | Columna `uuid` | `servidor/sql/migracion_uuid.sql`: `VARCHAR(36) NULL` + índice `UNIQUE`; asigna `UUID()` a los usuarios existentes. | ✅ Script listo · ⏳ ejecutar en MariaDB |
-| S4 | Idempotencia en el servidor | `registrar.php` acepta `uuid` opcional: si ya existe responde **200 con el id existente** (no duplica). `actualizar.php` y `eliminar.php` aceptan `id` o `uuid`. `listar.php` devuelve `uuid`. | ✅ Código listo · ⏳ subir a EC2 |
+| S1 | `registrar.php` con MySQLi | Reescrito con `conexion_mysqli.php` y sentencias preparadas, mismo estilo que `actualizar.php` (valida obligatorios, solo letras, largos, email y clave). | ✅ Desplegado y probado en EC2 (26-11-2026) |
+| S2 | 409 con mensaje distinto por duplicado | "Ya existe un usuario registrado con ese correo." / "Ya existe un usuario registrado con ese RUT." (el RUT se compara sin puntos). | ✅ Desplegado y probado en EC2 (26-11-2026) |
+| S3 | Columna `uuid` | `servidor/sql/migracion_uuid.sql`: `VARCHAR(36) NULL` + índice `UNIQUE`; asigna `UUID()` a los usuarios existentes. | ✅ Ejecutado en MariaDB (26-11-2026) |
+| S4 | Idempotencia en el servidor | `registrar.php` acepta `uuid` opcional: si ya existe responde **200 con el id existente** (no duplica). `actualizar.php` y `eliminar.php` aceptan `id` o `uuid`. `listar.php` devuelve `uuid`. | ✅ Desplegado y probado en EC2 (26-11-2026) |
 | S5 | Registro usa el 409 del servidor | Se quitaron `existeRut`/`existeEmail` (lista local). El mensaje del servidor se muestra con SweetAlert y el foco va al campo duplicado. | ✅ Compila · ⏳ probar en teléfono |
 | S6 | SQLite con `SQLiteOpenHelper` | `data/local/AppIotDbHelper.kt`: tabla `usuarios` (uuid, id_remoto, nombres, apellidos, rut, email, pendiente) y `pendientes` (id autoincrement, uuid_operacion, tipo INSERT/UPDATE/DELETE, uuid_usuario, datos JSON, fecha, ultimo_error). Se eliminó todo el código de SharedPreferences de `UsuarioRepository`. | ✅ Compila · ⏳ probar en teléfono |
 | S7 | Con internet: API + copia local | `UsuarioRepository.listar()` consulta `listar.php`, reemplaza la copia SQLite y vuelve a aplicar encima los pendientes. | ✅ Compila · ⏳ probar en teléfono |
@@ -332,8 +332,8 @@ com.aplicacion.appiot
 |---|---|
 | `gradlew assembleDebug` | ✅ BUILD SUCCESSFUL (26-11-2026) |
 | `gradlew testDebugUnitTest` | ✅ 13 pruebas anteriores + 6 nuevas (`SincronizacionTest`: confirmar, 404 en DELETE, 404 en UPDATE, reintento sin respuesta/5xx, 409 rechazado, uuid local) |
-| PHP | ⚠️ No hay PHP instalado en el equipo de desarrollo: probar los endpoints en EC2 después de subirlos |
-| Teléfono físico | ⏳ Pendiente: seguir el guion de §9.5 |
+| PHP | ✅ Probado en EC2 (26-11-2026) con un usuario ficticio, eliminado al final: registro 201 · mismo uuid reenviado → 200 con el mismo id (no duplica) · 409 correo · 409 RUT (escrito sin puntos) · actualizar por uuid 200 · eliminar por uuid 200 y luego 404 |
+| Teléfono físico | ✅ 26-11-2026: Login sin internet → SweetAlert "Sin conexión"; banner de modo local; 2 eliminaciones + 1 registro sin conexión sincronizados en orden al reconectar (cola vacía, sin duplicados). Falta grabar la evidencia |
 
 ### 9.5 Guion de demostración del modo sin conexión (teléfono físico)
 
