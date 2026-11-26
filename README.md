@@ -16,7 +16,7 @@ SQLite y se sincronizan solos al volver internet.
 | **Menú** | Saludo con el nombre del usuario, fecha y hora en vivo y acceso a las tres secciones. |
 | **Gestión de usuarios** | Ingresar, listar con buscador (sin distinguir mayúsculas ni acentos), modificar y eliminar. |
 | **Sensores** | Temperatura y humedad desde una API cada 5 segundos, imagen según la temperatura, ampolleta y linterna real (flash). |
-| **Desarrolladores** | Tarjetas del equipo con enlaces a GitHub y correo. |
+| **Desarrolladores** | Tarjeta de la desarrolladora con enlaces a GitHub y correo. |
 
 Todas las validaciones y mensajes usan **SweetAlert**.
 
@@ -83,11 +83,10 @@ descritos en [`servidor/README.md`](servidor/README.md). Los archivos con contra
 [`documentacion/AVANCE_PROYECTO.md`](documentacion/AVANCE_PROYECTO.md) tiene el detalle de cada
 pantalla, las rúbricas de la primera y la segunda entrega, las pruebas realizadas y los pendientes.
 
-## Equipo
+## Autora
 
-| Integrante | Rol | GitHub |
+| Nombre | Rol | GitHub |
 |---|---|---|
-| Silvana Bastida | Frontend | [silvana-bast](https://github.com/silvana-bast) |
-| Benjamín Caba | Backend | [bcabam](https://github.com/bcabam) |
+| Silvana Bastida | Desarrollo completo (app Android y servidor) | [silvana-bast](https://github.com/silvana-bast) |
 
 INACAP – Aplicaciones Móviles para IoT.
