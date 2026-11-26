@@ -9,8 +9,8 @@
 
 | Estado | Significado |
 |---|---|
-| ✅ Verificado (teléfono) | Probado en el teléfono físico (Samsung SM-S931B, Android 16). **Falta grabar la evidencia** (§8). |
-| ✅ Verificado (emulador) | Implementado, compila y probado en el emulador (API 37). **Falta grabar la evidencia en el teléfono físico** (la pauta no acepta emuladores). |
+| ✅ Verificado (teléfono) | Probado en el teléfono físico (Samsung SM-S931B, Android 16). |
+| ✅ Verificado (emulador) | Implementado, compila y probado en el emulador (API 37). Falta probarlo en el teléfono físico (la pauta exige entregar desde un teléfono físico, no emulador). |
 | 🟡 Parcial | Implementado, pero depende de información que aún no tenemos. |
 | ⏳ Pendiente | No iniciado. |
 
@@ -252,7 +252,7 @@ com.aplicacion.appiot
 | `gradlew testDebugUnitTest` (13 pruebas: email, robustez, solo letras, acentos, hash, parser API, formato real pnk.cl y, desde el 10-11-2026, nombre propio, email normalizado, espacios, formato y validación del RUT) | ✅ 13/13 |
 | `gradlew lintDebug` | ✅ 0 errores (quedan advertencias menores, ver §7). *Última ejecución: 09-11-2026* |
 | Prueba manual en emulador Pixel API 37 (build debug y release firmado con la clave debug) | ✅ todos los flujos de §3 |
-| Teléfono físico (Samsung SM-S931B, Android 16), 10-11-2026 | ✅ paleta nueva, registro público y desde sesión, RUT, edición con y sin cambios, saludo, Login fallido, Sensores con API real y reloj continuo. Falta grabar las evidencias |
+| Teléfono físico (Samsung SM-S931B, Android 16), 10-11-2026 | ✅ paleta nueva, registro público y desde sesión, RUT, edición con y sin cambios, saludo, Login fallido, Sensores con API real y reloj continuo |
 
 ---
 
@@ -262,13 +262,15 @@ com.aplicacion.appiot
 |---|---|---|
 | P1 | ✅ Resuelto 09-11-2026: `sensores.api.url=https://pnk.cl/muestra_datos.php` (HTTPS, no requiere tráfico en claro). Verificado en emulador el 09-11-2026 (23.1°, 34.8%, sin errores en Logcat). | — |
 | P2 | ✅ Resuelto el 09-11-2026. La carrera y la sección no se muestran: el equipo eligió mostrar solo "INACAP". | — |
-| P4 | Grabar las evidencias en el **teléfono físico** (§8). | Equipo |
-| P5 | Los usuarios creados antes del 10-11-2026 (Silvana Bastida, Jirge Vezpa, Benjamin Caba Maulén) no tienen RUT. Ingresarlo desde Modificar antes de grabar las evidencias. | Equipo |
+| P4 | Presentar la app desde el **teléfono físico** (la pauta no acepta emuladores; no exige grabar). Lista de lo que conviene mostrar en §8. | Equipo |
+| P5 | Los usuarios creados antes del 10-11-2026 (Silvana Bastida, Jirge Vezpa, Benjamin Caba Maulén) no tienen RUT. Ingresarlo desde Modificar antes de la presentación. | Equipo |
 | P6 | ⚠️ **Revisar con la pauta:** el punto 8 dice "tras registrar, persistir y redirigir a Login". Por decisión del equipo (10-11-2026), el registro desde Gestión vuelve a Gestión manteniendo la sesión. Confirmar con el docente o volver al comportamiento anterior antes de la entrega. | Equipo |
 | P7 | Probar en el teléfono la búsqueda con acentos ("jose" → "José"). | Equipo |
 | — | Advertencias de Lint sin impacto: `contentDescription` del logo (está definido en el estilo, Lint no lo detecta), versión nueva de AGP disponible (9.5.1). | — |
 
-## 8. Evidencias a presentar (en el teléfono físico)
+## 8. Qué mostrar en la presentación (desde el teléfono físico)
+
+> La pauta pide que la entrega se haga desde un teléfono físico; **no pide grabar videos**. Esta es solo una lista de apoyo.
 
 1. Ícono de AppIoT en el launcher del teléfono.
 2. Splash Lottie → Login a los 5 s (cronómetro en pantalla o Logcat `AppIoT-Splash`).
@@ -333,7 +335,7 @@ com.aplicacion.appiot
 | `gradlew assembleDebug` | ✅ BUILD SUCCESSFUL (26-11-2026) |
 | `gradlew testDebugUnitTest` | ✅ 13 pruebas anteriores + 6 nuevas (`SincronizacionTest`: confirmar, 404 en DELETE, 404 en UPDATE, reintento sin respuesta/5xx, 409 rechazado, uuid local) |
 | PHP | ✅ Probado en EC2 (26-11-2026) con un usuario ficticio, eliminado al final: registro 201 · mismo uuid reenviado → 200 con el mismo id (no duplica) · 409 correo · 409 RUT (escrito sin puntos) · actualizar por uuid 200 · eliminar por uuid 200 y luego 404 |
-| Teléfono físico | ✅ 26-11-2026: Login sin internet → SweetAlert "Sin conexión"; banner de modo local; 2 eliminaciones + 1 registro sin conexión sincronizados en orden al reconectar (cola vacía, sin duplicados). Falta grabar la evidencia |
+| Teléfono físico | ✅ 26-11-2026: Login sin internet → SweetAlert "Sin conexión"; banner de modo local; 2 eliminaciones + 1 registro sin conexión sincronizados en orden al reconectar (cola vacía, sin duplicados). Segunda prueba (12:27–12:32): 2 registros y 1 modificación sin conexión llegaron al servidor una vez cada uno, con el uuid generado en el teléfono |
 
 ### 9.5 Guion de demostración del modo sin conexión (teléfono físico)
 
