@@ -16,8 +16,8 @@ import com.aplicacion.appiot.util.Alertas
 import com.aplicacion.appiot.util.aplicarInsets
 
 /**
- * 12.- DATOS DEL DESARROLLADOR(ES): "Nuestro equipo de desarrollo".
- * Vista de solo lectura con una tarjeta por integrante: avatar con iniciales, nombre, rol,
+ * 12.- DATOS DEL DESARROLLADOR(ES): "Desarrolladora de AppIoT".
+ * Vista de solo lectura con una tarjeta por integrante (hoy, solo la autora): avatar con iniciales, nombre, rol,
  * institución, correo y botones de GitHub (abre el perfil) y correo (abre la app de email).
  * Los datos están en res/values/desarrolladores.xml, no en el código.
  */
@@ -97,7 +97,7 @@ class DesarrolladorActivity : AppCompatActivity() {
         }
     }
 
-    /** "Silvana Bastida" → "SB"; "Benjamín Caba" → "BC". */
+    /** "Silvana Bastida" → "SB". */
     private fun iniciales(nombre: String): String =
         nombre.split(' ').filter { it.isNotBlank() }.take(2).joinToString("") { it.first().uppercase() }
 

@@ -7,22 +7,17 @@
 <resources>
     <string-array name="dev_nombres">
         <item>Silvana Bastida</item>
-        <item>Benjamín Caba</item>
     </string-array>
     <string-array name="dev_roles">
-        <item>Frontend</item>
-        <item>Backend</item>
+        <item>Frontend y Backend</item>
     </string-array>
     <string-array name="dev_correos">
         <item>silvana.bastida@inacapmail.cl</item>
-        <item>benjamin.caba@inacapmail.cl</item>
     </string-array>
     <string-array name="dev_instituciones">
-        <item>INACAP</item>
         <item>INACAP</item>
     </string-array>
     <string-array name="dev_github">
         <item>https://github.com/silvana-bast</item>
-        <item>https://github.com/bcabam</item>
     </string-array>
 </resources>

@@ -142,8 +142,8 @@
     <string name="estado_apagada">APAGADA</string>
 
     <!-- 12. Desarrollador -->
-    <string name="desarrollador_titulo">Nuestro equipo de desarrollo</string>
-    <string name="desarrollador_subtitulo">Las personas detrás de AppIoT</string>
+    <string name="desarrollador_titulo">Desarrolladora de AppIoT</string>
+    <string name="desarrollador_subtitulo">La persona detrás de AppIoT</string>
     <string name="cd_avatar">Avatar de %1$s</string>
     <string name="dev_rol">Rol: %1$s</string>
     <string name="dev_github">GitHub</string>

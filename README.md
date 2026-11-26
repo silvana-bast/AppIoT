@@ -87,6 +87,6 @@ pantalla, las rúbricas de la primera y la segunda entrega, las pruebas realizad
 
 | Nombre | Rol | GitHub |
 |---|---|---|
-| Silvana Bastida | Desarrollo completo (app Android y servidor) | [silvana-bast](https://github.com/silvana-bast) |
+| Silvana Bastida | Frontend y Backend (app Android y servidor) | [silvana-bast](https://github.com/silvana-bast) |
 
 INACAP – Aplicaciones Móviles para IoT.

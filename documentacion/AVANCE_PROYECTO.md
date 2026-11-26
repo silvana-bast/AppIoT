@@ -163,7 +163,7 @@ Acentos: cubierto por la prueba unitaria `normalizar_ignora_mayusculas_y_acentos
 
 **Implementación:** `ui/desarrollador/DesarrolladorActivity.kt`, `activity_desarrollador.xml`, `item_desarrollador.xml`, avatar `ic_avatar_desarrollador`. Datos en `res/values/desarrolladores.xml` (una tarjeta por integrante; un enlace vacío no se muestra).
 **Rediseño (09-11-2026): "Nuestro equipo de desarrollo".**
-- Integrantes: **Silvana Bastida** (Frontend, INACAP, silvana.bastida@inacapmail.cl, github.com/silvana-bast) y **Benjamín Caba** (Backend, INACAP, benjamin.caba@inacapmail.cl, github.com/bcabam).
+- Integrante: **Silvana Bastida** (Frontend y Backend, INACAP, silvana.bastida@inacapmail.cl, github.com/silvana-bast). **(26-11-2026)** El proyecto lo desarrolló una sola persona: se quitó la tarjeta del segundo integrante y el título pasó a "Desarrolladora de AppIoT" / "La persona detrás de AppIoT".
 - Cada integrante tiene una tarjeta (`bg_tarjeta_equipo`) con avatar de iniciales (azul oscuro con anillo azul secundario desde el 10-11-2026), nombre, rol en una etiqueta, institución, correo y dos botones circulares:
   - **GitHub** abre el perfil en el navegador (`ACTION_VIEW`).
   - **Correo** abre la aplicación de email con el destinatario ya cargado (`ACTION_SENDTO mailto:`).
@@ -263,7 +263,7 @@ com.aplicacion.appiot
 | P1 | ✅ Resuelto 09-11-2026: `sensores.api.url=https://pnk.cl/muestra_datos.php` (HTTPS, no requiere tráfico en claro). Verificado en emulador el 09-11-2026 (23.1°, 34.8%, sin errores en Logcat). | — |
 | P2 | ✅ Resuelto el 09-11-2026. La carrera y la sección no se muestran: el equipo eligió mostrar solo "INACAP". | — |
 | P4 | Presentar la app desde el **teléfono físico** (la pauta no acepta emuladores; no exige grabar). Lista de lo que conviene mostrar en §8. | Equipo |
-| P5 | Los usuarios creados antes del 10-11-2026 (Silvana Bastida, Jirge Vezpa, Benjamin Caba Maulén) no tienen RUT. Ingresarlo desde Modificar antes de la presentación. | Equipo |
+| P5 | Los usuarios creados antes del 10-11-2026 no tienen RUT. Ingresarlo desde Modificar antes de la presentación. | Equipo |
 | P6 | ⚠️ **Revisar con la pauta:** el punto 8 dice "tras registrar, persistir y redirigir a Login". Por decisión del equipo (10-11-2026), el registro desde Gestión vuelve a Gestión manteniendo la sesión. Confirmar con el docente o volver al comportamiento anterior antes de la entrega. | Equipo |
 | P7 | Probar en el teléfono la búsqueda con acentos ("jose" → "José"). | Equipo |
 | — | Advertencias de Lint sin impacto: `contentDescription` del logo (está definido en el estilo, Lint no lo detecta), versión nueva de AGP disponible (9.5.1). | — |
