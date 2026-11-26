@@ -4,9 +4,12 @@
 
     <!-- Necesario para consumir la API de sensores (punto 11) -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Detección de conectividad (Wi-Fi / datos móviles) para el modo sin conexión -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <!-- allowBackup=false: los usuarios simulados (con hash de contraseña) no salen del dispositivo -->
+    <!-- allowBackup=false: la copia local (SQLite) y los pendientes no salen del dispositivo -->
     <application
+        android:name=".AppIoT"
         android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:dataExtractionRules="@xml/data_extraction_rules"

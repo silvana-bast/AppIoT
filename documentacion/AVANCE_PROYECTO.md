@@ -2,7 +2,7 @@
 
 > **Fuente obligatoria:** `documentacion/Primera Evaluación Aplicaion Moviles IOT.pdf`
 > (Aplicaciones Móviles para IoT – Pauta de requerimiento, primera entrega).
-> Última actualización: 10-11-2026.
+> Última actualización: 26-11-2026 (segunda entrega, ver §9).
 > Repositorio: https://github.com/silvana-bast/AppIoT (rama `master`).
 
 ## Leyenda de estados
@@ -192,7 +192,9 @@ Acentos: cubierto por la prueba unitaria `normalizar_ignora_mayusculas_y_acentos
 
 ```
 com.aplicacion.appiot
-├── data/   Usuario (con RUT), UsuarioRepository (SharedPreferences+JSON), HashClave (PBKDF2), SensoresApi (Volley)
+├── data/   Usuario (RUT, uuid), UsuarioRepository (API + SQLite), ApiUsuarios (Volley), HashClave, SensoresApi
+│   └── local/  AppIotDbHelper (SQLiteOpenHelper), UsuarioLocalDao, Pendiente + PoliticaSincronizacion
+├── sync/   Conectividad (NetworkCallback), Sincronizador (cola de pendientes)   [segunda entrega]
 ├── util/   Constantes, Validador (puro/testeable: email, nombres, RUT), ValidacionFormulario, Alertas (SweetAlert), Ui (insets, reloj)
 └── ui/     splash/ · auth/ (Login, Registro, Recuperar, CrearContrasena) · menu/MainActivity
             usuarios/ (Gestion, Listar, Modificar, UsuarioAdapter) · sensores/ · desarrollador/
@@ -278,3 +280,68 @@ com.aplicacion.appiot
 8. Listar → búsqueda por nombre/apellido con mayúsculas y acentos → Modificar: guardar sin cambios (advertencia), validaciones y éxito → Eliminar (confirmación + éxito).
 9. Sensores con datos reales de la API, panel de fecha/hora con el segundero avanzando y "Última consulta", cambio de imagen de temperatura, ampolleta y linterna alternando.
 10. Datos del desarrollador.
+
+---
+
+## 9. Segunda entrega: base de datos local (SQLite), modo sin conexión y sincronización
+
+> La pauta oficial de la segunda evaluación **no está en el repositorio**. Los 13 criterios de abajo
+> se armaron a partir de los requerimientos del encargo (servidor, app y verificación). Contrastarlos
+> con la pauta antes de presentar.
+
+### 9.1 Rúbrica (13 criterios) y estado
+
+| # | Criterio | Implementación | Estado |
+|---|---|---|---|
+| S1 | `registrar.php` con MySQLi | Reescrito con `conexion_mysqli.php` y sentencias preparadas, mismo estilo que `actualizar.php` (valida obligatorios, solo letras, largos, email y clave). | ✅ Código listo · ⏳ subir a EC2 |
+| S2 | 409 con mensaje distinto por duplicado | "Ya existe un usuario registrado con ese correo." / "Ya existe un usuario registrado con ese RUT." (el RUT se compara sin puntos). | ✅ Código listo · ⏳ subir a EC2 |
+| S3 | Columna `uuid` | `servidor/sql/migracion_uuid.sql`: `VARCHAR(36) NULL` + índice `UNIQUE`; asigna `UUID()` a los usuarios existentes. | ✅ Script listo · ⏳ ejecutar en MariaDB |
+| S4 | Idempotencia en el servidor | `registrar.php` acepta `uuid` opcional: si ya existe responde **200 con el id existente** (no duplica). `actualizar.php` y `eliminar.php` aceptan `id` o `uuid`. `listar.php` devuelve `uuid`. | ✅ Código listo · ⏳ subir a EC2 |
+| S5 | Registro usa el 409 del servidor | Se quitaron `existeRut`/`existeEmail` (lista local). El mensaje del servidor se muestra con SweetAlert y el foco va al campo duplicado. | ✅ Compila · ⏳ probar en teléfono |
+| S6 | SQLite con `SQLiteOpenHelper` | `data/local/AppIotDbHelper.kt`: tabla `usuarios` (uuid, id_remoto, nombres, apellidos, rut, email, pendiente) y `pendientes` (id autoincrement, uuid_operacion, tipo INSERT/UPDATE/DELETE, uuid_usuario, datos JSON, fecha, ultimo_error). Se eliminó todo el código de SharedPreferences de `UsuarioRepository`. | ✅ Compila · ⏳ probar en teléfono |
+| S7 | Con internet: API + copia local | `UsuarioRepository.listar()` consulta `listar.php`, reemplaza la copia SQLite y vuelve a aplicar encima los pendientes. | ✅ Compila · ⏳ probar en teléfono |
+| S8 | Sin internet: SQLite + pendientes | Listar lee SQLite. Registrar (desde Gestión), modificar y eliminar se guardan en SQLite + `pendientes` en una transacción, con uuid generado en el teléfono. La clave de un registro offline vive solo en el pendiente y se borra al sincronizar. | ✅ Compila · ⏳ probar en teléfono |
+| S9 | Detección de conectividad | `sync/Conectividad.kt` con `ConnectivityManager.registerDefaultNetworkCallback` (Wi-Fi, datos móviles y cable), iniciado en la clase `AppIoT` (Application). Permiso `ACCESS_NETWORK_STATE`. | ✅ Compila · ⏳ probar en teléfono |
+| S10 | Sincronización automática | `sync/Sincronizador.kt`: al recuperar internet envía los pendientes en orden de llegada. Borra un pendiente **solo** con `exito: true` o 404 en un DELETE (`PoliticaSincronizacion`). Sin respuesta o 5xx: se detiene y reintenta en la próxima conexión. Rechazo 4xx (p. ej. 409): se conserva, se informa y el usuario puede descartarlo. Una sola sincronización a la vez (se reutiliza la que está en curso). | ✅ Compila + 6 pruebas unitarias · ⏳ probar en teléfono |
+| S11 | Indicador visible | Banner en Menú, Gestión y Listar: "Sin conexión – trabajando en modo local", "N cambios pendientes de sincronizar", "Sincronizando N cambios…". SweetAlert "Sincronización completada" (Toast si se está en otra pantalla). La lista se recarga sola y marca las filas "Pendiente de sincronizar". | ✅ Compila · ⏳ probar en teléfono |
+| S12 | Login sin internet | SweetAlert "Sin conexión" que explica que el inicio de sesión necesita internet y que el modo local funciona después de iniciar sesión. | ✅ Compila · ⏳ probar en teléfono |
+| S13 | Validaciones, SweetAlert y verificación | Mismas validaciones y alertas que la primera entrega. `gradlew assembleDebug` y `gradlew testDebugUnitTest` OK. | ✅ |
+
+### 9.2 Decisiones de diseño
+
+- **Identidad de los usuarios:** el `uuid` es la clave de la copia local y viaja al servidor. Los usuarios antiguos sin uuid (si no se ejecuta el `UPDATE` de la migración) usan `srv-<id>` solo dentro del teléfono, y la API los identifica por `id`.
+- **Orden:** si hay pendientes y vuelve internet, antes de una operación directa se sincroniza la cola. Si la cola queda interrumpida, la nueva operación también se encola, para no adelantarse a cambios anteriores.
+- **Fallo de red durante una operación "en línea":** si la petición no obtiene respuesta, el cambio se guarda como pendiente. Gracias al uuid, reenviarlo no duplica nada.
+- **Registro público (desde el Login) sin internet:** se informa con SweetAlert que se necesita conexión. El registro offline está disponible desde Gestión de usuarios (después de iniciar sesión), igual que el resto del modo local.
+- **Cambios rechazados:** no se borran automáticamente (regla "borrar solo si el servidor confirma"). El SweetAlert muestra el motivo y ofrece "Descartar" o "Cancelar" (se conserva y se reintenta).
+- **Seguridad:** la clave de un registro offline queda en SQLite (almacenamiento privado de la app, `allowBackup=false`) solo hasta que el servidor confirma el registro.
+
+### 9.3 Archivos
+
+**Servidor:** `api/registrar.php` (reescrito), `api/actualizar.php`, `api/eliminar.php`, `api/listar.php`, `sql/migracion_uuid.sql` (nuevo), `README.md`.
+
+**App – nuevos:** `AppIoT.kt` (Application), `data/ApiUsuarios.kt` (Volley, cola única), `data/local/AppIotDbHelper.kt`, `data/local/UsuarioLocalDao.kt`, `data/local/Pendiente.kt` (tipos y `PoliticaSincronizacion`), `sync/Conectividad.kt`, `sync/Sincronizador.kt`, `util/EstadoConexion.kt` (banner y avisos), `layout/view_banner_conexion.xml`, `drawable/bg_banner_conexion.xml`, `test/.../SincronizacionTest.kt`.
+
+**App – modificados:** `AndroidManifest.xml`, `data/Usuario.kt` (uuid y pendiente; sin hash/sal), `data/UsuarioRepository.kt` (reescrito, sin SharedPreferences), `ui/auth/LoginActivity.kt`, `ui/auth/RegistroActivity.kt`, `ui/menu/MainActivity.kt`, `ui/usuarios/GestionUsuariosActivity.kt`, `ui/usuarios/ListarUsuariosActivity.kt`, `ui/usuarios/ModificarUsuarioActivity.kt`, `ui/usuarios/UsuarioAdapter.kt`, `util/Constantes.kt`, `activity_main.xml`, `activity_gestion_usuarios.xml`, `activity_listar_usuarios.xml`, `values/strings.xml`.
+
+**Sin cambios:** Splash, Recuperar/Crear contraseña (PHPMailer), Sensores, Linterna y Desarrollador.
+
+### 9.4 Pruebas
+
+| Tipo | Resultado |
+|---|---|
+| `gradlew assembleDebug` | ✅ BUILD SUCCESSFUL (26-11-2026) |
+| `gradlew testDebugUnitTest` | ✅ 13 pruebas anteriores + 6 nuevas (`SincronizacionTest`: confirmar, 404 en DELETE, 404 en UPDATE, reintento sin respuesta/5xx, 409 rechazado, uuid local) |
+| PHP | ⚠️ No hay PHP instalado en el equipo de desarrollo: probar los endpoints en EC2 después de subirlos |
+| Teléfono físico | ⏳ Pendiente: seguir el guion de §9.5 |
+
+### 9.5 Guion de demostración del modo sin conexión (teléfono físico)
+
+1. **Login sin internet:** con el **modo avión** activo, abrir la app. En el Login escribir credenciales válidas → SweetAlert "Sin conexión" (el inicio de sesión necesita internet; el modo local funciona después).
+2. Desactivar el modo avión e iniciar sesión. Menú → CRUD → Listar: la lista viene del servidor y no hay banner.
+3. Activar el modo avión (apagar también el Wi-Fi si queda encendido). Aparece el banner "Sin conexión – trabajando en modo local" y la lista sigue visible (desde SQLite).
+4. Volver a Gestión → Ingresar usuario → registrar uno nuevo → SweetAlert "Guardado en modo local". El banner muestra "1 cambio pendiente de sincronizar".
+5. Listar: el usuario nuevo aparece con "Pendiente de sincronizar". Modificar otro usuario y eliminar un tercero → "3 cambios pendientes de sincronizar".
+6. Desactivar el modo avión estando en Listar. El banner pasa a "Sincronizando…", aparece "Sincronización completada" y la lista se recarga sola sin las marcas de pendiente.
+7. Comprobar en el servidor (`SELECT id, uuid, nombres, email FROM usuarios;`) que el usuario offline existe **una sola vez**, con el mismo uuid, y que la modificación y la eliminación se aplicaron.
+8. (Opcional) Conflicto: sin conexión, registrar un usuario con un correo que ya existe en el servidor; al reconectar aparece "Cambios rechazados por el servidor" con el motivo y la opción Descartar.

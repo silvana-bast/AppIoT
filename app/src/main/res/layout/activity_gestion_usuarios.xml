@@ -12,6 +12,10 @@
 
         <ImageView style="@style/AppIoT.Logo" />
 
+        <include
+            android:id="@+id/banner"
+            layout="@layout/view_banner_conexion" />
+
         <TextView
             style="@style/AppIoT.Titulo"
             android:text="@string/gestion_titulo" />

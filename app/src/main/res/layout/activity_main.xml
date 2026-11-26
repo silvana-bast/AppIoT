@@ -12,6 +12,10 @@
 
         <ImageView style="@style/AppIoT.Logo" />
 
+        <include
+            android:id="@+id/banner"
+            layout="@layout/view_banner_conexion" />
+
         <!-- Saludo personalizado: solo visible tras un inicio de sesión correcto -->
         <TextView
             android:id="@+id/tvBienvenida"

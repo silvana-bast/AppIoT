@@ -13,18 +13,23 @@ import com.aplicacion.appiot.R
 import com.aplicacion.appiot.data.Usuario
 import com.aplicacion.appiot.data.UsuarioRepository
 import com.aplicacion.appiot.databinding.ActivityListarUsuariosBinding
+import com.aplicacion.appiot.sync.Conectividad
 import com.aplicacion.appiot.util.Alertas
 import com.aplicacion.appiot.util.Constantes
 import com.aplicacion.appiot.util.Validador
 import com.aplicacion.appiot.util.aplicarInsets
+import com.aplicacion.appiot.util.mostrarEstadoConexion
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
- * 9.- LISTAR USUARIOS: tabla con Nombre y Apellidos (+ email) obtenida desde MySQL (AWS) mediante
- * la API listar.php, y buscador que filtra por nombres o apellidos sin distinguir mayúsculas ni
- * acentos. Al tocar una fila se abre la ventana de modificación (pantalla 10).
+ * 9.- LISTAR USUARIOS: tabla con Nombre y Apellidos (+ email) y buscador que filtra por nombres o
+ * apellidos sin distinguir mayúsculas ni acentos. Al tocar una fila se abre Modificar (pantalla 10).
+ *
+ * Con internet la lista viene de la API (listar.php) y refresca la copia SQLite; sin internet se
+ * muestra la copia SQLite. Los usuarios con cambios sin sincronizar se marcan en la fila, y la
+ * lista se recarga sola cuando termina una sincronización.
  */
 class ListarUsuariosActivity : AppCompatActivity() {
 
@@ -46,6 +51,9 @@ class ListarUsuariosActivity : AppCompatActivity() {
         binding.rvUsuarios.layoutManager = LinearLayoutManager(this)
         binding.rvUsuarios.adapter = adaptador
         binding.etBuscar.doAfterTextChanged { filtrar() }
+
+        // Banner de conexión; al terminar una sincronización la lista se recarga sola.
+        mostrarEstadoConexion(binding.banner.root) { cargar() }
     }
 
     /** Se recarga al volver de Modificar/Eliminar para reflejar los cambios. */
@@ -58,16 +66,24 @@ class ListarUsuariosActivity : AppCompatActivity() {
         carga?.cancel()
         if (todos.isEmpty()) {
             binding.tvVacio.isVisible = true
-            binding.tvVacio.setText(R.string.listar_cargando)
+            binding.tvVacio.setText(if (Conectividad.enLinea) R.string.listar_cargando else R.string.listar_cargando_local)
         }
         carga = lifecycleScope.launch {
             try {
-                todos = repositorio.listarRemoto()
-                errorCarga = false
+                val resultado = repositorio.listar()
+                todos = resultado.usuarios
+                errorCarga = resultado.errorServidor != null && todos.isEmpty()
+                resultado.errorServidor?.let {
+                    Alertas.error(
+                        this@ListarUsuariosActivity,
+                        getString(R.string.listar_error_carga),
+                        getString(R.string.listar_error_servidor, it)
+                    )
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                errorCarga = true
+                errorCarga = todos.isEmpty()
                 Alertas.error(this@ListarUsuariosActivity, getString(R.string.listar_error_carga), e.message)
             }
             filtrar()
@@ -94,15 +110,17 @@ class ListarUsuariosActivity : AppCompatActivity() {
         )
     }
 
-    /** Envía los datos de la fila: Modificar no debe buscarlos en el teléfono (los id son de AWS). */
+    /** Envía los datos de la fila a Modificar (incluido el uuid, que funciona también sin conexión). */
     private fun abrirModificar(usuario: Usuario) {
         startActivity(
             Intent(this, ModificarUsuarioActivity::class.java)
                 .putExtra(Constantes.EXTRA_ID_USUARIO, usuario.id)
+                .putExtra(Constantes.EXTRA_UUID, usuario.uuid)
                 .putExtra(Constantes.EXTRA_NOMBRES, usuario.nombres)
                 .putExtra(Constantes.EXTRA_APELLIDOS, usuario.apellidos)
                 .putExtra(Constantes.EXTRA_RUT, usuario.rut)
                 .putExtra(Constantes.EXTRA_EMAIL, usuario.email)
+                .putExtra(Constantes.EXTRA_PENDIENTE, usuario.pendiente)
         )
     }
 }

@@ -32,6 +32,9 @@ object Constantes {
     const val EXTRA_NOMBRES = "extra_nombres"
     const val EXTRA_APELLIDOS = "extra_apellidos"
     const val EXTRA_RUT = "extra_rut"
+    /** Identificador estable del usuario (copia local SQLite y servidor). */
+    const val EXTRA_UUID = "extra_uuid"
+    const val EXTRA_PENDIENTE = "extra_pendiente"
 
     /** Registro abierto desde una sesión iniciada (Gestión de usuarios), no desde el Login. */
     const val EXTRA_DESDE_SESION = "extra_desde_sesion"

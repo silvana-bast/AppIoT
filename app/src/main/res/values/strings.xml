@@ -154,6 +154,43 @@
     <string name="btn_volver_menu">VOLVER AL MENÚ</string>
     <string name="dev_sin_navegador">No hay una aplicación para abrir el enlace.</string>
 
+    <!-- Segunda entrega: modo sin conexión y sincronización -->
+    <string name="banner_sin_conexion">Sin conexión – trabajando en modo local</string>
+    <string name="titulo_sin_conexion">Sin conexión</string>
+    <string name="login_sin_conexion">Para iniciar sesión necesitas conexión a internet (Wi-Fi o datos móviles), porque tus credenciales se validan en el servidor.\n\nUna vez que inicies sesión, la app puede seguir trabajando en modo local aunque se pierda la conexión.</string>
+    <string name="registro_sin_conexion">Para crear tu cuenta necesitas conexión a internet. El registro sin conexión está disponible desde Gestión de usuarios, después de iniciar sesión.</string>
+    <string name="registro_exito_local">Usuario guardado en el teléfono (modo local). Se enviará al servidor automáticamente cuando vuelva la conexión.</string>
+    <string name="modificar_exito_local">Cambios guardados en el teléfono (modo local). Se sincronizarán automáticamente cuando vuelva la conexión.</string>
+    <string name="eliminar_exito_local">Eliminación guardada en el teléfono (modo local). Se sincronizará automáticamente cuando vuelva la conexión.</string>
+    <string name="titulo_guardado_local">Guardado en modo local</string>
+    <string name="listar_cargando_local">Cargando usuarios guardados en el teléfono…</string>
+    <string name="listar_error_servidor">%1$s\n\nSe muestran los datos guardados en el teléfono.</string>
+    <string name="item_email_pendiente">%1$s · Pendiente de sincronizar</string>
+    <string name="sync_completada_titulo">Sincronización completada</string>
+    <string name="sync_interrumpida_titulo">Sincronización interrumpida</string>
+    <string name="sync_interrumpida_msg_parcial">Se sincronizaron %1$d cambios, pero se perdió la conexión. Los cambios restantes se enviarán en la próxima conexión.</string>
+    <string name="sync_rechazos_titulo">Cambios rechazados por el servidor</string>
+    <string name="sync_rechazos_msg">El servidor no aceptó estos cambios hechos sin conexión:\n%1$s\n\nSe conservarán y se reintentarán en la próxima conexión. ¿Deseas descartarlos?</string>
+    <string name="sync_descartar">Descartar</string>
+    <string name="sync_rechazo_generico">El servidor rechazó el cambio.</string>
+    <string name="sync_toast_rechazos">Sincronización: algunos cambios fueron rechazados por el servidor.</string>
+    <string name="sync_accion_insert">Registro</string>
+    <string name="sync_accion_update">Modificación</string>
+    <string name="sync_accion_delete">Eliminación</string>
+
+    <plurals name="banner_pendientes">
+        <item quantity="one">%1$d cambio pendiente de sincronizar</item>
+        <item quantity="other">%1$d cambios pendientes de sincronizar</item>
+    </plurals>
+    <plurals name="banner_sincronizando">
+        <item quantity="one">Sincronizando %1$d cambio…</item>
+        <item quantity="other">Sincronizando %1$d cambios…</item>
+    </plurals>
+    <plurals name="sync_completada_msg">
+        <item quantity="one">Se sincronizó %1$d cambio con el servidor.</item>
+        <item quantity="other">Se sincronizaron %1$d cambios con el servidor.</item>
+    </plurals>
+
     <plurals name="recuperar_segundos">
         <item quantity="one">%1$d segundo</item>
         <item quantity="other">%1$d segundos</item>

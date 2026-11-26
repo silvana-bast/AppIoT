@@ -1,5 +1,6 @@
 <?php
 // Lista los usuarios desde MariaDB usando MySQLi. Nunca devuelve el hash ni la sal.
+// Incluye el uuid, que la app usa como identificador estable en su copia local (SQLite).
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/conexion_mysqli.php';
 
@@ -11,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 
 try {
     $resultado = $conexion->query(
-        'SELECT id, nombres, apellidos, rut, email FROM usuarios ORDER BY apellidos, nombres'
+        'SELECT id, uuid, nombres, apellidos, rut, email FROM usuarios ORDER BY apellidos, nombres'
     );
     $usuarios = [];
     while ($fila = $resultado->fetch_assoc()) {

@@ -25,13 +25,16 @@ class UsuarioAdapter(
         val ctx = fila.itemView.context
         fila.binding.tvNombreUsuario.text =
             ctx.getString(R.string.item_usuario, posicion + 1, usuario.nombreCompleto)
-        fila.binding.tvEmailUsuario.text = usuario.email
+        // Los usuarios con cambios hechos sin conexión se marcan hasta que se sincronicen.
+        fila.binding.tvEmailUsuario.text =
+            if (usuario.pendiente) ctx.getString(R.string.item_email_pendiente, usuario.email) else usuario.email
         fila.itemView.setOnClickListener { alSeleccionar(usuario) }
     }
 
     private companion object {
         val DIFF = object : DiffUtil.ItemCallback<Usuario>() {
-            override fun areItemsTheSame(a: Usuario, b: Usuario) = a.id == b.id
+            // uuid: los usuarios creados sin conexión aún no tienen id del servidor.
+            override fun areItemsTheSame(a: Usuario, b: Usuario) = a.uuid == b.uuid
             override fun areContentsTheSame(a: Usuario, b: Usuario) = a == b
         }
     }

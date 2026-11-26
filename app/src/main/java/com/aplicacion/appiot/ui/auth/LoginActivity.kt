@@ -10,6 +10,7 @@ import com.aplicacion.appiot.R
 import com.aplicacion.appiot.data.ErrorApi
 import com.aplicacion.appiot.data.UsuarioRepository
 import com.aplicacion.appiot.databinding.ActivityLoginBinding
+import com.aplicacion.appiot.sync.Conectividad
 import com.aplicacion.appiot.ui.menu.MainActivity
 import com.aplicacion.appiot.util.Alertas
 import com.aplicacion.appiot.util.Constantes
@@ -63,6 +64,13 @@ class LoginActivity : AppCompatActivity() {
         ) && ValidacionFormulario.email(this, etUsuario) &&
             ValidacionFormulario.claveRobusta(this, etClave)
         if (!valido) return
+
+        // Las credenciales se validan en el servidor: sin internet no se puede iniciar sesión.
+        // (El modo local funciona después de iniciar sesión.)
+        if (!Conectividad.enLinea) {
+            Alertas.advertencia(this, getString(R.string.titulo_sin_conexion), getString(R.string.login_sin_conexion))
+            return
+        }
 
         val email = etUsuario.texto
         val clave = etClave.text.toString()

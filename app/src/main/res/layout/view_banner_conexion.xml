@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Banner de estado de conexión y sincronización (Menú, Gestión y Listar usuarios). -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:accessibilityLiveRegion="polite"
+    android:background="@drawable/bg_banner_conexion"
+    android:gravity="center"
+    android:minHeight="48dp"
+    android:paddingStart="12dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="10dp"
+    android:textColor="@color/white"
+    android:textSize="14sp"
+    android:textStyle="bold"
+    android:visibility="gone"
+    tools:text="Sin conexión – trabajando en modo local\n2 cambios pendientes de sincronizar"
+    tools:visibility="visible" />

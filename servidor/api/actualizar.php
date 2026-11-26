@@ -1,5 +1,5 @@
 <?php
-// Modifica nombres, apellidos, RUT y correo de un usuario usando MySQLi.
+// Modifica nombres, apellidos, RUT y correo de un usuario (por id o uuid) usando MySQLi.
 header('Content-Type: application/json; charset=utf-8');
 require_once __DIR__ . '/conexion_mysqli.php';
 
@@ -18,13 +18,19 @@ if (!is_array($datos)) {
     responder(400, ['error' => 'Datos invalidos']);
 }
 
+// El usuario se identifica por su id o por su uuid (cambios hechos sin conexion). Si llegan ambos se usa el id.
 $id = (int)($datos['id'] ?? 0);
+$uuid = strtolower(trim((string)($datos['uuid'] ?? '')));
 $nombres = trim((string)($datos['nombres'] ?? ''));
 $apellidos = trim((string)($datos['apellidos'] ?? ''));
 $rut = strtoupper(trim((string)($datos['rut'] ?? '')));
 $email = strtolower(trim((string)($datos['email'] ?? '')));
 
-if ($id <= 0 || $nombres === '' || $apellidos === '' || $rut === '' || $email === '') {
+$formatoUuid = '/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/';
+if ($id <= 0 && !preg_match($formatoUuid, $uuid)) {
+    responder(400, ['error' => 'Usuario invalido']);
+}
+if ($nombres === '' || $apellidos === '' || $rut === '' || $email === '') {
     responder(400, ['error' => 'Todos los campos son obligatorios']);
 }
 $soloLetras = '/^\p{L}+( \p{L}+)*$/u';
@@ -39,12 +45,19 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 try {
-    $consulta = $conexion->prepare('SELECT id FROM usuarios WHERE id = ?');
-    $consulta->bind_param('i', $id);
+    if ($id > 0) {
+        $consulta = $conexion->prepare('SELECT id FROM usuarios WHERE id = ?');
+        $consulta->bind_param('i', $id);
+    } else {
+        $consulta = $conexion->prepare('SELECT id FROM usuarios WHERE uuid = ?');
+        $consulta->bind_param('s', $uuid);
+    }
     $consulta->execute();
-    if (!$consulta->get_result()->fetch_row()) {
+    $fila = $consulta->get_result()->fetch_row();
+    if (!$fila) {
         responder(404, ['error' => 'El usuario ya no existe']);
     }
+    $id = (int)$fila[0];
 
     $consulta = $conexion->prepare('SELECT id FROM usuarios WHERE LOWER(email) = ? AND id <> ?');
     $consulta->bind_param('si', $email, $id);

@@ -5,6 +5,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.aplicacion.appiot.R
+import com.aplicacion.appiot.data.Destino
 import com.aplicacion.appiot.data.Usuario
 import com.aplicacion.appiot.data.UsuarioRepository
 import com.aplicacion.appiot.databinding.ActivityModificarUsuarioBinding
@@ -20,7 +21,8 @@ import kotlinx.coroutines.launch
 
 /**
  * 10.- MODIFICAR Y ELIMINAR: edita Nombres, Apellidos, RUT y Email con acciones Guardar (Modificar)
- * y Eliminar, sobre MySQL (AWS) mediante las API actualizar.php y eliminar.php.
+ * y Eliminar, sobre MySQL (AWS) mediante las API actualizar.php y eliminar.php. Sin internet el
+ * cambio se guarda en SQLite + pendientes y se sincroniza automáticamente al volver la conexión.
  * Valida obligatorios, solo letras/espacios en nombres y formato del email; el servidor comprueba
  * que el correo y el RUT no pertenezcan a otro usuario e informa el motivo.
  * Si no hubo cambios respecto de los datos guardados, advierte y no actualiza nada.
@@ -40,23 +42,25 @@ class ModificarUsuarioActivity : AppCompatActivity() {
         binding.root.aplicarInsets()
         repositorio = UsuarioRepository(this)
 
-        // Los datos llegan desde la lista (AWS); los id del servidor no coinciden con los del teléfono.
-        val id = intent.getLongExtra(Constantes.EXTRA_ID_USUARIO, -1L)
+        // Los datos llegan desde la lista (servidor o copia local). Un usuario creado sin conexión
+        // aún no tiene id del servidor (id = 0): se identifica por su uuid.
+        val id = intent.getLongExtra(Constantes.EXTRA_ID_USUARIO, 0L)
+        val uuid = intent.getStringExtra(Constantes.EXTRA_UUID)
         val nombres = intent.getStringExtra(Constantes.EXTRA_NOMBRES)
         val apellidos = intent.getStringExtra(Constantes.EXTRA_APELLIDOS)
         val email = intent.getStringExtra(Constantes.EXTRA_EMAIL)
-        if (id <= 0 || nombres == null || apellidos == null || email == null) {
+        if (uuid.isNullOrBlank() || nombres == null || apellidos == null || email == null) {
             Alertas.error(this, getString(R.string.titulo_error), getString(R.string.usuario_no_encontrado)) { finish() }
             return
         }
         usuario = Usuario(
             id = id,
+            uuid = uuid,
             nombres = nombres,
             apellidos = apellidos,
             rut = intent.getStringExtra(Constantes.EXTRA_RUT).orEmpty(),
             email = email,
-            hashClave = "",
-            sal = ""
+            pendiente = intent.getBooleanExtra(Constantes.EXTRA_PENDIENTE, false)
         )
         if (savedInstanceState == null) {
             binding.etNombres.setText(usuario.nombres)
@@ -101,9 +105,13 @@ class ModificarUsuarioActivity : AppCompatActivity() {
             val rut = etRut.texto
             val email = etEmail.texto
             ejecutar(getString(R.string.progreso_guardando), {
-                repositorio.actualizarRemoto(usuario.id, nombres, apellidos, rut, email)
-            }) {
-                Alertas.exito(this@ModificarUsuarioActivity, getString(R.string.titulo_exito), getString(R.string.modificar_exito)) { finish() }
+                repositorio.actualizar(usuario, nombres, apellidos, rut, email)
+            }) { destino ->
+                if (destino == Destino.LOCAL) {
+                    Alertas.exito(this@ModificarUsuarioActivity, getString(R.string.titulo_guardado_local), getString(R.string.modificar_exito_local)) { finish() }
+                } else {
+                    Alertas.exito(this@ModificarUsuarioActivity, getString(R.string.titulo_exito), getString(R.string.modificar_exito)) { finish() }
+                }
             }
         }
     }
@@ -123,8 +131,12 @@ class ModificarUsuarioActivity : AppCompatActivity() {
             getString(R.string.eliminar_confirmar_msg, usuario.nombreCompleto),
             getString(R.string.eliminar_si)
         ) {
-            ejecutar(getString(R.string.progreso_eliminando), { repositorio.eliminarRemoto(usuario.id) }) {
-                Alertas.exito(this, getString(R.string.titulo_exito), getString(R.string.eliminar_exito)) { finish() }
+            ejecutar(getString(R.string.progreso_eliminando), { repositorio.eliminar(usuario) }) { destino ->
+                if (destino == Destino.LOCAL) {
+                    Alertas.exito(this, getString(R.string.titulo_guardado_local), getString(R.string.eliminar_exito_local)) { finish() }
+                } else {
+                    Alertas.exito(this, getString(R.string.titulo_exito), getString(R.string.eliminar_exito)) { finish() }
+                }
             }
         }
     }
@@ -133,15 +145,15 @@ class ModificarUsuarioActivity : AppCompatActivity() {
      * Ejecuta una operación contra el servidor bloqueando los botones y mostrando un progreso.
      * Si falla, informa el motivo que devolvió la API (por ejemplo, correo ya registrado).
      */
-    private fun ejecutar(mensaje: String, operacion: suspend () -> Unit, alTerminar: () -> Unit) {
+    private fun ejecutar(mensaje: String, operacion: suspend () -> Destino, alTerminar: (Destino) -> Unit) {
         binding.btnModificar.isEnabled = false
         binding.btnEliminar.isEnabled = false
         val progreso = Alertas.progreso(this, mensaje)
         lifecycleScope.launch {
             try {
-                operacion()
+                val destino = operacion()
                 progreso?.dismissWithAnimation()
-                alTerminar()
+                alTerminar(destino)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

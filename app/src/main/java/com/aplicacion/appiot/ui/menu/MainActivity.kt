@@ -13,6 +13,7 @@ import com.aplicacion.appiot.ui.usuarios.GestionUsuariosActivity
 import com.aplicacion.appiot.util.Constantes
 import com.aplicacion.appiot.util.aplicarInsets
 import com.aplicacion.appiot.util.iniciarReloj
+import com.aplicacion.appiot.util.mostrarEstadoConexion
 
 /**
  * 6.- MENÚ PRINCIPAL: saludo personalizado, fecha/hora en vivo y tres opciones con icono y texto:
@@ -38,6 +39,9 @@ class MainActivity : AppCompatActivity() {
         binding.opcionDesarrollador.contentDescription = getString(R.string.menu_desarrollador)
 
         mostrarBienvenida()
+
+        // Banner "Sin conexión – trabajando en modo local" / cambios pendientes de sincronizar.
+        mostrarEstadoConexion(binding.banner.root)
 
         // Reloj: se actualiza cada segundo solo mientras la pantalla está visible.
         iniciarReloj { binding.tvFechaHora.text = getString(R.string.menu_fecha_hora, it) }

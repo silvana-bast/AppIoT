@@ -8,6 +8,7 @@ import com.aplicacion.appiot.databinding.ActivityGestionUsuariosBinding
 import com.aplicacion.appiot.ui.auth.RegistroActivity
 import com.aplicacion.appiot.util.Constantes
 import com.aplicacion.appiot.util.aplicarInsets
+import com.aplicacion.appiot.util.mostrarEstadoConexion
 
 /**
  * 7.- MENÚ GESTIÓN DE USUARIO: "Ingresar usuario" abre el formulario de registro (pantalla 8)
@@ -33,5 +34,8 @@ class GestionUsuariosActivity : AppCompatActivity() {
         binding.btnListarUsuarios.setOnClickListener {
             startActivity(Intent(this, ListarUsuariosActivity::class.java))
         }
+
+        // Banner de conexión y de cambios pendientes de sincronizar.
+        mostrarEstadoConexion(binding.banner.root)
     }
 }
